@@ -35,7 +35,7 @@ wedding-v1/
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/yourusername/wedding-v1.git
+   git clone https://github.com/BotHunting/wedding-v1.git
    cd wedding-v1
    ```
 

@@ -51,13 +51,14 @@ nav a {
   font-size: 1.08rem;
   padding: 0.5rem 1.1rem;
   border-radius: 0.8rem;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
 nav a:hover, nav a:focus {
+  box-shadow: 0 2px 12px #e9b38433;
   background: linear-gradient(90deg, #e9b384 60%, #b48a78 100%);
   color: #fff;
 }
@@ -165,7 +166,12 @@ section {
   border-radius: 1.5rem;
   box-shadow: 0 2px 16px rgba(180,138,120,0.07);
   padding: 2rem 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+section, .card, .gallery-item, .gift-card, .overlay-card-genz {
+  box-shadow: 0 6px 32px rgba(233,179,132,0.13);
+  border-radius: 1.5rem;
 }
 
 section h2 {
@@ -175,6 +181,22 @@ section h2 {
   margin-bottom: 1rem;
   letter-spacing: 1px;
   text-align: center;
+}
+
+section h2, .section-header h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.3em;
+}
+section h2::after, .section-header h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg,#e9b384 60%,#b48a78 100%);
+  border-radius: 2px;
+  margin: 0.4em auto 0 auto;
+  opacity: 0.5;
 }
 
 /* Story Section */
@@ -195,7 +217,6 @@ section h2 {
   padding: 1.2rem;
   box-shadow: 0 2px 8px rgba(180,138,120,0.05);
   flex-wrap: wrap;
-  justify-content: center;
 }
 
 .story-card-genz {
@@ -209,6 +230,12 @@ section h2 {
   margin: 2rem 0;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+.story-card-genz {
+  background: rgba(255,248,243,0.85);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #e9b38433;
 }
 
 .story-img-wrap {
@@ -446,6 +473,7 @@ section h2 {
   padding: 1rem 1.5rem;
   text-align: center;
   min-width: 70px;
+  animation: fadeInUp 1s both;
 }
 
 .countdown span {
@@ -605,19 +633,20 @@ button:hover,
   position: fixed;
   z-index: 9999;
   inset: 0;
-  background: rgba(255,248,243,0.97);
+  background: rgba(255,248,243,0.95);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   transition: opacity 0.4s;
+  animation: fadeInDown 0.7s;
 }
 
 .overlay-card-genz {
-  background: #fff8f3;
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 24px #e9b38433;
+  background: rgba(255,248,243,0.85);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #e9b38433;
   padding: 2.5rem 2rem 2rem 2rem;
   max-width: 90vw;
   animation: fadeInDown 1s;
@@ -646,19 +675,16 @@ button:hover,
 }
 
 .btn-genz, .btn-map, #open-invitation-btn, .btn-music-genz {
+  border: none;
+  border-radius: 1.2rem;
+  padding: 0.9rem 2.7rem;
+  font-size: 1.13rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 18px #e9b38433;
   background: linear-gradient(90deg,#e9b384 60%,#b48a78 100%);
   color: #fff;
-  padding: 0.8rem 2.5rem;
-  border: none;
-  border-radius: 1rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  box-shadow: 0 2px 12px #e9b38433;
-  cursor: pointer;
-  transition: background 0.2s,transform 0.2s, box-shadow 0.2s;
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-genz:active::after, .btn-map:active::after, #open-invitation-btn:active::after, .btn-music-genz:active::after {
@@ -713,13 +739,11 @@ button:hover,
 
 /* Footer */
 .footer {
+  background: #fff8f3;
+  padding: 2rem 0 1rem 0;
   text-align: center;
-  color: #b48a78;
-  padding: 2.5rem 0 1.5rem 0;
-  background: none;
-  font-size: 1.08rem;
-  letter-spacing: 0.5px;
-  border: none;
+  border-radius: 2rem 2rem 0 0;
+  box-shadow: 0 -2px 16px #e9b38422;
 }
 
 .footer-flower {
@@ -785,4 +809,24 @@ button:hover,
   .tiktok-embed { min-width: 98vw !important; }
   .story-img { width: 90px; height: 90px; }
   .story-text { max-width: 98vw; }
+  section {
+    padding: 2.2rem 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .gift-card, .story-card-genz {
+    padding: 1.2rem 0.5rem;
+  }
+}
+
+.gallery-item {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 36px #e9b38444;
+  z-index: 2;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.05);
 }

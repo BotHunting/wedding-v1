@@ -135,48 +135,35 @@
   <section id="gallery" class="gallery section" data-aos="fade-left">
     <div class="container" data-aos="fade-up" data-aos-delay="100">
       <div class="section-header">
-        <h2>Galeri Kenangan</h2>
+        <h2 class="section-title"
+          style="font-family:'Great Vibes',cursive; color:#a0527a; font-size:2.2rem; border-bottom:2px solid #e9b384; display:inline-block; padding-bottom:0.2em;">
+          Galeri Kenangan
+        </h2>
       </div>
       <div class="row gy-4 justify-content-center">
         <!-- Ganti PHP dengan HTML statis -->
         <div class="col-xl-3 col-lg-4 col-md-6">
-          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff;">
+          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
             <img src="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-1.jpg?v=1748000905458"
-              class="img-fluid rounded-4" alt="Gallery 1">
-            <div class="gallery-links d-flex align-items-center justify-content-center">
-              <a href="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-1.jpg?v=1748000905458"
-                title="Gallery 1" class="glightbox preview-link"><i class="bi bi-arrows-angle-expand"></i></a>
-            </div>
+              class="img-fluid rounded-4" alt="Gallery 1" style="transition:transform 0.2s;">
           </div>
         </div>
         <div class="col-xl-3 col-lg-4 col-md-6">
-          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff;">
+          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
             <img src="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-2.jpg?v=1748000914266"
-              class="img-fluid rounded-4" alt="Gallery 2">
-            <div class="gallery-links d-flex align-items-center justify-content-center">
-              <a href="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-2.jpg?v=1748000914266"
-                title="Gallery 2" class="glightbox preview-link"><i class="bi bi-arrows-angle-expand"></i></a>
-            </div>
+              class="img-fluid rounded-4" alt="Gallery 2" style="transition:transform 0.2s;">
           </div>
         </div>
         <div class="col-xl-3 col-lg-4 col-md-6">
-          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff;">
+          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
             <img src="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-3.jpg?v=1748000931437"
-              class="img-fluid rounded-4" alt="Gallery 3">
-            <div class="gallery-links d-flex align-items-center justify-content-center">
-              <a href="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-3.jpg?v=1748000931437"
-                title="Gallery 3" class="glightbox preview-link"><i class="bi bi-arrows-angle-expand"></i></a>
-            </div>
+              class="img-fluid rounded-4" alt="Gallery 3" style="transition:transform 0.2s;">
           </div>
         </div>
         <div class="col-xl-3 col-lg-4 col-md-6">
-          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff;">
+          <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
             <img src="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-4.jpg?v=1748000940660"
-              class="img-fluid rounded-4" alt="Gallery 4">
-            <div class="gallery-links d-flex align-items-center justify-content-center">
-              <a href="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-4.jpg?v=1748000940660"
-                title="Gallery 4" class="glightbox preview-link"><i class="bi bi-arrows-angle-expand"></i></a>
-            </div>
+              class="img-fluid rounded-4" alt="Gallery 4" style="transition:transform 0.2s;">
           </div>
         </div>
       </div>
@@ -282,7 +269,7 @@
       <div class="gift-card">
         <i class="fa fa-university"></i>
         <p>Rekening BNI: <strong id="accNumber">1348542066</strong></p>
-        <button id="copyBtn" class="btn-genz" onclick="copyAcc()"><i class="fa fa-copy"></i> Salin</button>
+        <button id="copyBtn" class="btn-genz mt-2" onclick="copyAcc()"><i class="fa fa-copy"></i> Salin</button>
       </div>
       <p>
         <script type='text/javascript' src='https://edge-cdn.trakteer.id/js/trbtn-overlay.min.js?v=14-05-2025'></script>
@@ -324,7 +311,7 @@
         <input type="number" name="guests" id="guestsInput" placeholder="Jumlah tamu" min="1" required
           class="input-genz" />
         <textarea name="message" placeholder="Ucapan atau pesan untuk kami (opsional)" class="input-genz"></textarea>
-        <button type="submit" class="btn-genz"><i class="fa fa-paper-plane"></i> Kirim via WhatsApp</button>
+        <button type="submit" class="btn-genz mt-2"><i class="fa fa-paper-plane"></i> Kirim via WhatsApp</button>
       </form>
     </div>
   </section>

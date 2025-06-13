@@ -845,3 +845,15 @@ button:hover,
 .story-card-genz {
   background: #fff9f5;
 }
+
+/* Untuk judul section */
+.section-title.container.aos-animate > h2,
+.section-header h2,
+.section-title h2 {
+  color: #6d4c41; /* Coklat gelap, kontras tinggi terhadap #fff9f5 */
+}
+
+/* Untuk teks italic pada card acara */
+.card-body.text-center > .fst-italic {
+  color: #7a3c5a; /* Ungu/coklat tua, kontras tinggi terhadap #fff dan #fff9f5 */
+}

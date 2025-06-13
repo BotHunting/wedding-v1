@@ -208,6 +208,17 @@
       </div>
     </div>
     <script async src="https://www.tiktok.com/embed.js"></script>
+    <script>
+      // Tambahkan title pada iframe TikTok embed jika sudah ada di DOM
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          const tiktokIframes = document.querySelectorAll('iframe[name^="__tt_embed__"]');
+          tiktokIframes.forEach(function (iframe) {
+            iframe.setAttribute('title', 'Live Streaming TikTok Pernikahan Pria & Wanita');
+          });
+        }, 1500); // Delay agar iframe sudah ter-generate
+      });
+    </script>
   </section>
 
   <!-- Events Section -->

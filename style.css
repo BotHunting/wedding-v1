@@ -257,7 +257,7 @@ section h2::after, .section-header h2::after {
 
 .story-img-caption {
   font-size: 1.05rem;
-  color: #b48a78;
+  color: #6d4c41; /* Warna coklat gelap, rasio kontras tinggi terhadap #fff9f5 */
   font-weight: 600;
   margin-top: 0.3rem;
   letter-spacing: 0.5px;
@@ -829,4 +829,19 @@ button:hover,
 
 .gallery-item img:hover {
   transform: scale(1.05);
+}
+
+/* Perbaiki kontras warna agar memenuhi standar WCAG 2 AA (rasio minimal 4.5:1) */
+
+/* Untuk .story-img-caption dan .story-text, gunakan warna lebih gelap */
+.story-img-caption,
+.story-text > p,
+.story-text > p > i {
+  color: #6d4c41; /* Warna coklat gelap, rasio kontras tinggi terhadap #fff9f5 */
+}
+
+/* Jika background section/about berbeda, pastikan background tetap terang */
+.about.section,
+.story-card-genz {
+  background: #fff9f5;
 }

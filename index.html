@@ -170,57 +170,6 @@
     </div>
   </section>
 
-  <!-- Video & Live Stream Section -->
-  <section id="video-embed" class="container my-5">
-    <div class="row justify-content-center g-4">
-      <div class="col-12 text-center mb-4">
-        <h2 style="font-family:'Great Vibes',cursive; color:#a0527a; font-size:2.2rem;">Prawed &amp; Streaming</h2>
-        <p class="text-secondary" style="font-family:'Montserrat',sans-serif;">Saksikan video prewedding dan live
-          streaming TikTok acara kami di bawah ini.</p>
-      </div>
-      <div class="col-12 col-lg-6">
-        <div class="video-container mb-3">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video Pre-Wedding Pria & Wanita"
-            class="rounded-4 shadow-sm w-100" allowfullscreen style="aspect-ratio:16/9; min-height:300px; border:none;">
-          </iframe>
-        </div>
-        <div class="text-center mt-2">
-          <a href="https://www.youtube.com/@bot.hunting" target="_blank" style="color:#a0527a; font-weight:bold;">
-            <i class="fab fa-youtube"></i> YouTube: @bot.hunting
-          </a>
-        </div>
-      </div>
-      <div class="col-12 col-lg-6">
-        <div class="video-container mb-3">
-          <blockquote class="tiktok-embed rounded-4 shadow-sm" cite="https://www.tiktok.com/@bot.hunting"
-            data-unique-id="bot.hunting" data-embed-from="embed_page" data-embed-type="creator"
-            style="width:100%; min-height:300px;">
-            <section>
-              <a target="_blank" href="https://www.tiktok.com/@bot.hunting?refer=creator_embed">@bot.hunting</a>
-            </section>
-          </blockquote>
-        </div>
-        <div class="text-center mt-2">
-          <a href="https://www.tiktok.com/@bot.hunting" target="_blank" style="color:#a0527a; font-weight:bold;">
-            <i class="fab fa-tiktok"></i> TikTok Live: @bot.hunting
-          </a>
-        </div>
-      </div>
-    </div>
-    <script async src="https://www.tiktok.com/embed.js"></script>
-    <script>
-      // Tambahkan title pada iframe TikTok embed jika sudah ada di DOM
-      document.addEventListener('DOMContentLoaded', function () {
-        setTimeout(function () {
-          const tiktokIframes = document.querySelectorAll('iframe[name^="__tt_embed__"]');
-          tiktokIframes.forEach(function (iframe) {
-            iframe.setAttribute('title', 'Live Streaming TikTok Pernikahan Pria & Wanita');
-          });
-        }, 1500); // Delay agar iframe sudah ter-generate
-      });
-    </script>
-  </section>
-
   <!-- Events Section -->
   <section id="events" class="events section">
     <div class="container" data-aos="fade-up">
@@ -317,7 +266,8 @@
       <form id="rsvpForm" onsubmit="sendWA(event)">
         <input type="text" name="name" placeholder="Namamu" required class="input-genz" />
         <label for="attendance-select" class="visually-hidden">Konfirmasi Kehadiran</label>
-        <select id="attendance-select" name="attendance" required class="input-genz" onchange="handleAttendanceChange(this)">
+        <select id="attendance-select" name="attendance" required class="input-genz"
+          onchange="handleAttendanceChange(this)">
           <option value="Hadir">Hadir</option>
           <option value="Tidak Hadir">Tidak Hadir</option>
         </select>
@@ -341,6 +291,57 @@
       }
     }
   </script>
+
+  <!-- Video & Live Stream Section -->
+  <section id="video-embed" class="container my-5">
+    <div class="row justify-content-center g-4">
+      <div class="col-12 text-center mb-4">
+        <h2 style="font-family:'Great Vibes',cursive; color:#a0527a; font-size:2.2rem;">Prawed &amp; Streaming</h2>
+        <p class="text-secondary" style="font-family:'Montserrat',sans-serif;">Saksikan video prewedding dan live
+          streaming TikTok acara kami di bawah ini.</p>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="video-container mb-3">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video Pre-Wedding Pria & Wanita"
+            class="rounded-4 shadow-sm w-100" allowfullscreen style="aspect-ratio:16/9; min-height:300px; border:none;">
+          </iframe>
+        </div>
+        <div class="text-center mt-2">
+          <a href="https://www.youtube.com/@bot.hunting" target="_blank" style="color:#a0527a; font-weight:bold;">
+            <i class="fab fa-youtube"></i> YouTube: @bot.hunting
+          </a>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="video-container mb-3">
+          <blockquote class="tiktok-embed rounded-4 shadow-sm" cite="https://www.tiktok.com/@bot.hunting"
+            data-unique-id="bot.hunting" data-embed-from="embed_page" data-embed-type="creator"
+            style="width:100%; min-height:300px;">
+            <section>
+              <a target="_blank" href="https://www.tiktok.com/@bot.hunting?refer=creator_embed">@bot.hunting</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="text-center mt-2">
+          <a href="https://www.tiktok.com/@bot.hunting" target="_blank" style="color:#a0527a; font-weight:bold;">
+            <i class="fab fa-tiktok"></i> TikTok Live: @bot.hunting
+          </a>
+        </div>
+      </div>
+    </div>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+    <script>
+      // Tambahkan title pada iframe TikTok embed jika sudah ada di DOM
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          const tiktokIframes = document.querySelectorAll('iframe[name^="__tt_embed__"]');
+          tiktokIframes.forEach(function (iframe) {
+            iframe.setAttribute('title', 'Live Streaming TikTok Pernikahan Pria & Wanita');
+          });
+        }, 1500); // Delay agar iframe sudah ter-generate
+      });
+    </script>
+  </section>
 
   <!-- Countdown -->
   <div class="countdown" data-aos="fade-up"></div>

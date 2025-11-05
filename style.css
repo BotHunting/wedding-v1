@@ -910,3 +910,39 @@ button:hover,
 .gallery-item img {
   cursor: pointer;
 }
+
+/* Invite Friend Modal */
+.modal-content-invite {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.close-invite {
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-invite:hover,
+.close-invite:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#inviteForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}

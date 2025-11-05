@@ -106,14 +106,12 @@
         <div class="story-img-wrap text-center">
           <img src="faris.jpg" alt="Achmad Faris Zubaidi" class="story-img rounded-circle"
             style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Achmad Faris
-            Zubaidi (Faris)</p>
+          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Faris</p>
         </div>
         <div class="story-img-wrap text-center">
           <img src="rere.jpg" alt="Ratu Rania Ababil" class="story-img rounded-circle"
             style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Ratu Rania
-            Ababil (Rere)</p>
+          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Rere</p>
         </div>
         <div class="story-text" style="max-width:500px; font-family:'Montserrat',sans-serif;">
           <p>
@@ -278,9 +276,22 @@
           class="input-genz" />
         <textarea name="message" placeholder="Ucapan atau pesan untuk kami (opsional)" class="input-genz"></textarea>
         <button type="submit" class="btn-genz mt-2"><i class="fa fa-paper-plane"></i> Kirim via WhatsApp</button>
+        <button type="button" id="invite-friend-btn" class="btn-genz mt-2"><i class="fa fa-user-plus"></i> Undang Teman</button>
       </form>
     </div>
   </section>
+
+  <!-- Invite Friend Modal -->
+  <div id="invite-modal" class="modal">
+    <div class="modal-content-invite">
+      <span class="close-invite">&times;</span>
+      <h2>Undang Teman</h2>
+      <form id="inviteForm">
+        <input type="text" id="friend-name" placeholder="Nama Teman" required class="input-genz" />
+        <button type="submit" class="btn-genz mt-2">Kirim Undangan</button>
+      </form>
+    </div>
+  </div>
 
   <script>
     function handleAttendanceChange(selectElement) {
@@ -494,6 +505,37 @@
       if (event.target == modal) {
         modal.style.display = "none";
       }
+    }
+
+    // Invite Friend Modal Logic
+    const inviteModal = document.getElementById("invite-modal");
+    const inviteBtn = document.getElementById("invite-friend-btn");
+    const closeInvite = document.getElementsByClassName("close-invite")[0];
+    const inviteForm = document.getElementById("inviteForm");
+
+    inviteBtn.onclick = function() {
+      inviteModal.style.display = "block";
+    }
+
+    closeInvite.onclick = function() {
+      inviteModal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == inviteModal) {
+        inviteModal.style.display = "none";
+      }
+    }
+
+    inviteForm.onsubmit = function(e) {
+      e.preventDefault();
+      const friendName = document.getElementById("friend-name").value;
+      const weddingLink = `https://wedding-v1-dun.vercel.app/?to=${encodeURIComponent(friendName)}`;
+      const waMessage = `Halo ${friendName}, kamu diundang ke pernikahan Faris & Rere. Buka undangannya di sini: \n\n\u{1F447}\n${weddingLink}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+      window.open(waUrl, '_blank');
+      inviteModal.style.display = "none";
+      inviteForm.reset();
     }
   </script>
 </body>

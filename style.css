@@ -662,7 +662,7 @@ button:hover,
 
 .overlay-card-genz h2 {
   font-family: 'Great Vibes', cursive;
-  color: #b48a78;
+  color: #4e2a2a;
   font-size: 2.5rem;
   margin-bottom: 0.5rem;
   letter-spacing: 1.5px;
@@ -987,9 +987,13 @@ button:hover,
   cursor: pointer;
 }
 
-#inviteForm {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+#inviteForm input {
+  width: 90%;
+  max-width: 350px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #e9b384;
+  border-radius: 0.7rem;
+  font-size: 1rem;
+  background: #f8fafc;
+  transition: border 0.2s;
 }

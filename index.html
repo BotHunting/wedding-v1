@@ -5,8 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation</title>
-  <link rel="icon" type="image/png"
-    href="lo.png">
+  <link rel="icon" type="image/png" href="lo.png">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
@@ -105,20 +104,22 @@
       <div class="story-card story-card-genz d-flex flex-wrap align-items-center justify-content-center"
         style="gap:2rem;">
         <div class="story-img-wrap text-center">
-          <img src="faris.jpg"
-            alt="Achmad Faris Zubaidi" class="story-img rounded-circle"
+          <img src="faris.jpg" alt="Achmad Faris Zubaidi" class="story-img rounded-circle"
             style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Achmad Faris Zubaidi (Faris)</p>
+          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Achmad Faris
+            Zubaidi (Faris)</p>
         </div>
         <div class="story-img-wrap text-center">
-          <img src="rere.jpg"
-            alt="Ratu Rania Ababil" class="story-img rounded-circle"
+          <img src="rere.jpg" alt="Ratu Rania Ababil" class="story-img rounded-circle"
             style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Ratu Rania Ababil (Rere)</p>
+          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Ratu Rania
+            Ababil (Rere)</p>
         </div>
         <div class="story-text" style="max-width:500px; font-family:'Montserrat',sans-serif;">
           <p>
-            Kisah kami bermula dari salah kirim pesan pada Juni 2025 yang berujung pada janji Mi Ayam, dengan Wulan dan Cak Arip sebagai perantara. Dalam waktu singkat Rania menemukan Faris sebagai sosok tulus; hubungan kami pun menjadi serius, mendapat restu keluarga, dan kini saling menguatkan.
+            Kisah kami bermula dari salah kirim pesan pada Juni 2025 yang berujung pada janji Mi Ayam, dengan Wulan dan
+            Cak Arip sebagai perantara. Dalam waktu singkat Rania menemukan Faris sebagai sosok tulus; hubungan kami pun
+            menjadi serius, mendapat restu keluarga, dan kini saling menguatkan.
           </p>
         </div>
       </div>
@@ -156,13 +157,19 @@
         </div>
         <div class="col-xl-3 col-lg-4 col-md-6">
           <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-            <img src="https://cdn.glitch.global/acbb2462-e675
+            <img src="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/gallery-4.jpg?v=1748000949299"
               class="img-fluid rounded-4" alt="Gallery 4" style="transition:transform 0.2s;">
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Modal Gallery -->
+  <div id="gallery-modal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modal-img">
+  </div>
 
   <!-- Events Section -->
   <section id="events" class="events section">
@@ -246,7 +253,9 @@
         title="Lokasi Acara Pernikahan - UPT PKB Gresik"></iframe>
     </div>
     <div class="btn-wrap">
-      <a class="btn-map btn-genz" href="https://www.google.com/maps/search/?api=1&query=QHQC%2B8M9%2C%20Jalan%20Raya%2C%20Cerme%20Lor%2C%20Banjarsari%2C%20Cerme%2C%20Gresik%20Regency%2C%20East%20Java%2061171" target="_blank">
+      <a class="btn-map btn-genz"
+        href="https://www.google.com/maps/search/?api=1&query=QHQC%2B8M9%2C%20Jalan%20Raya%2C%20Cerme%20Lor%2C%20Banjarsari%2C%20Cerme%2C%20Gresik%20Regency%2C%20East%20Java%2061171"
+        target="_blank">
         <i class="fa fa-map-marked-alt"></i> Buka di Google Maps
       </a>
     </div>
@@ -463,6 +472,29 @@
     openBtn.addEventListener('click', () => {
       document.body.style.overflow = '';
     });
+
+    // Gallery Modal Logic
+    const modal = document.getElementById("gallery-modal");
+    const modalImg = document.getElementById("modal-img");
+    const galleryImages = document.querySelectorAll(".gallery-item img");
+    const span = document.getElementsByClassName("close")[0];
+
+    galleryImages.forEach(img => {
+      img.onclick = function(){
+        modal.style.display = "block";
+        modalImg.src = this.src;
+      }
+    });
+
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    modal.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
   </script>
 </body>
 

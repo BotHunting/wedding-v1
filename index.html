@@ -538,7 +538,7 @@
       e.preventDefault();
       const friendName = document.getElementById("friend-name").value;
       const weddingLink = `https://wedding-v1-dun.vercel.app/?to=${encodeURIComponent(friendName)}`;
-      const waMessage = `Halo ${friendName}, kamu diundang ke pernikahan Faris & Rere. Buka undangannya di sini: \n\n\u{1F447}{1F447}{1F447}\n${weddingLink}`;
+      const waMessage = `Halo ${friendName}, kamu diundang ke pernikahan Faris & Rere. Buka undangannya di sini: \n\n👇🏻👇🏻👇🏻\n${weddingLink}`;
       const waUrl = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
       window.open(waUrl, '_blank');
       inviteModal.style.display = "none";

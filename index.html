@@ -106,12 +106,14 @@
         <div class="story-img-wrap text-center">
           <img src="faris.jpg" alt="Achmad Faris Zubaidi" class="story-img rounded-circle"
             style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Faris</p>
+          <p class="story-img-caption mt-2">Faris <i class="fa fa-car"></i></p>
+          <p class="profession-caption">Inpector</p>
         </div>
         <div class="story-img-wrap text-center">
           <img src="rere.jpg" alt="Ratu Rania Ababil" class="story-img rounded-circle"
             style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-          <p class="story-img-caption mt-2" style="font-family:'Montserrat',sans-serif; font-weight:600;">Rere</p>
+          <p class="story-img-caption mt-2">Rere <i class="fa fa-calculator"></i></p>
+          <p class="profession-caption">Overseer</p>
         </div>
         <div class="story-text" style="max-width:500px; font-family:'Montserrat',sans-serif;">
           <p>
@@ -531,7 +533,7 @@
       e.preventDefault();
       const friendName = document.getElementById("friend-name").value;
       const weddingLink = `https://wedding-v1-dun.vercel.app/?to=${encodeURIComponent(friendName)}`;
-      const waMessage = `Halo ${friendName}, kamu diundang ke pernikahan Faris & Rere. Buka undangannya di sini: \n\n\u{1F447}\n${weddingLink}`;
+      const waMessage = `Halo ${friendName}, kamu diundang ke pernikahan Faris & Rere. Buka undangannya di sini: \n\n\u{1F447}{1F447}{1F447}\n${weddingLink}`;
       const waUrl = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
       window.open(waUrl, '_blank');
       inviteModal.style.display = "none";

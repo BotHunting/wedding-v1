@@ -269,7 +269,7 @@
     <div class="rsvp">
       <div id="rsvpMessage" class="hidden"></div>
       <form id="rsvpForm" onsubmit="sendWA(event)">
-        <input type="text" name="name" placeholder="Namamu" required class="input-genz" />
+        <input type="text" id="rsvp-name" name="name" placeholder="Namamu" required class="input-genz" />
         <label for="attendance-select" class="visually-hidden">Konfirmasi Kehadiran</label>
         <select id="attendance-select" name="attendance" required class="input-genz"
           onchange="handleAttendanceChange(this)">
@@ -476,6 +476,7 @@
       return guest;
     }
     document.getElementById('guest-name').textContent = getGuestName();
+    document.getElementById('rsvp-name').value = getGuestName();
 
     const overlay = document.getElementById('invitation-overlay');
     const openBtn = document.getElementById('open-invitation-btn');

@@ -1,7 +1,7 @@
 # 💑 Wedding Website for Pria and Wanita
 
 <div align="center">
-  <img src="tumnail.png" alt="Pria and Wanita" width="600"/>
+  <img src="src/tumnail.png" alt="Pria and Wanita" width="600"/>
   <p><em>A beautiful wedding website celebrating the union of Pria and Wanita</em></p>
 </div>
 

@@ -111,12 +111,12 @@ header h1 {
 }
 
 .hero-flower-top {
-  background-image: url('images/flower-top.svg');
+  background-image: url('src/flower-top.svg');
   margin-bottom: -30px;
 }
 
 .hero-flower-bottom {
-  background-image: url('images/flower-bottom.svg');
+  background-image: url('src/flower-bottom.svg');
   margin-top: -30px;
 }
 
@@ -757,7 +757,7 @@ button:hover,
 .footer-flower {
   width: 100%;
   height: 40px;
-  background: url('images/flower-footer.svg') center no-repeat;
+  background: url('src/flower-footer.svg') center no-repeat;
   background-size: contain;
   margin-bottom: 1rem;
   opacity: 0.8;

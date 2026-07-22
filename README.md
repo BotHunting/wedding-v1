@@ -1,13 +1,13 @@
-# 💑 Wedding Website for Faris and Nadia
+# 💑 Wedding Website for Pria and Wanita
 
 <div align="center">
-  <img src="assets/img/about.jpg" alt="Faris and Nadia" width="600"/>
-  <p><em>A beautiful wedding website celebrating the union of Faris and Nadia</em></p>
+  <img src="https://placehold.co/600x400/FFF8F3/B48A78?text=Pria+%26+Wanita" alt="Pria and Wanita" width="600"/>
+  <p><em>A beautiful wedding website celebrating the union of Pria and Wanita</em></p>
 </div>
 
 ## ✨ Overview
 
-Website ini dibuat untuk merayakan pernikahan Faris dan Nadia. Menyediakan informasi tentang pasangan, detail acara, galeri foto, serta formulir kontak untuk tamu.
+Website ini dibuat untuk merayakan pernikahan Pria dan Wanita. Menyediakan informasi tentang pasangan, detail acara, galeri foto, serta formulir kontak untuk tamu.
 
 ## 🎯 Fitur
 
@@ -73,5 +73,5 @@ Untuk pertanyaan atau saran, silakan hubungi melalui form kontak di website.
 
 ---
 <div align="center">
-  Dibuat dengan ❤️ untuk hari spesial Faris & Nadia
+  Dibuat dengan ❤️ untuk hari spesial Pria & Wanita
 </div>

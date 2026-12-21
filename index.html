@@ -4,580 +4,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation</title>
-  <link rel="icon" type="image/png" href="src/lo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <title>Faris &amp; Zain — Undangan Pernikahan</title>
+  <meta name="description" content="Undangan pernikahan digital Faris & Zain" />
+  <link rel="icon" type="image/png" href="src/lo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <!-- Overlay Undangan -->
-  <div id="invitation-overlay" class="overlay-genz">
-    <div class="overlay-card-genz">
-      <h2>Undangan Pernikahan</h2>
-      <p>Kepada Yth.<br>
-        <span id="guest-name"></span>
-      </p>
-      <button id="open-invitation-btn" class="btn-genz">Buka Undangan</button>
+
+  <!-- ===== Opening Cover ===== -->
+  <div id="cover" class="cover" role="dialog" aria-modal="true" aria-label="Sampul undangan">
+    <div class="cover-inner">
+      <p class="cover-kicker">Undangan Pernikahan</p>
+      <h1 class="cover-names">Faris <span>&amp;</span> Zain</h1>
+      <div class="cover-divider"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+      <p class="cover-to">Kepada Yth.</p>
+      <p id="guest-name" class="cover-guest">Tamu Undangan</p>
+      <button id="open-invitation-btn" class="btn btn-primary">
+        <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
+      </button>
+      <p class="cover-hint">Ketuk tombol di atas untuk membuka undangan</p>
     </div>
   </div>
 
-  <!-- Background Music -->
-  <audio id="bg-music"
-    src="https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/marry-you.mp3?v=1747743840176" autoplay loop
-    preload="auto"></audio>
-  <button id="music-toggle" aria-label="Toggle Music" class="btn-music-genz">
-    <i id="music-icon" class="fa fa-volume-up"></i>
+  <!-- ===== Background Music ===== -->
+  <audio id="bg-music" loop preload="none"></audio>
+  <button id="music-toggle" class="music-toggle" aria-label="Putar / jeda musik">
+    <i id="music-icon" class="fa-solid fa-volume-high"></i>
   </button>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg bg-white shadow-sm rounded-bottom-4 sticky-top" data-aos="fade-down">
-    <div class="container">
-      <!-- Brand -->
-      <a class="navbar-brand fw-bold" href="#home">
-        <i class="fa fa-heart text-danger"></i> Faris &amp; Zain
-      </a>
-
-      <!-- Toggle Button -->
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <!-- Menu Items -->
-      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-        <ul class="navbar-nav mb-2 mb-lg-0 gap-2">
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#home"><i class="fa fa-home"></i> Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#about"><i class="fa fa-heart"></i> Tentang Kami</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#gallery"><i class="fa fa-image"></i> Moment</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#video-embed"><i class="fa fa-film"></i> Video</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#gift"><i class="fa fa-gift"></i> Amplop</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#location"><i class="fa fa-map-marker-alt"></i> Lokasi</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="#rsvp"><i class="fa fa-envelope"></i> RSVP</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link rounded-3" href="https://boggy-tidal-sesame.glitch.me/"><i class="fa fa-desktop"></i>
-              Versi PC</a>
-          </li>
-        </ul>
-      </div>
+  <!-- ===== Desktop Navbar ===== -->
+  <nav id="navbar" class="navbar" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">Faris <span>&amp;</span> Zain</a>
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#kisah">Kisah</a></li>
+        <li><a href="#acara">Acara</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#amplop">Amplop</a></li>
+        <li><a href="#lokasi">Lokasi</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+      </ul>
     </div>
   </nav>
 
-  <main>
+  <main id="main">
 
-    <!-- Hero Section -->
-    <header id="home" data-aos="fade-up" class="hero-section">
-      <div class="hero-flower-top"></div>
-      <div class="hero-content">
-        <h1 class="hero-title">
-          <span class="hero-nama">Achmad Faris Zubaidi,A.Ma.PKB,S.Kom. <small
-              style="font-size:0.6em;">(Zubed)</small></span>
-          <span class="and">&amp;</span>
-          <span class="hero-nama">'Arifah Zain, S.Pd. <small style="font-size:0.6em;">(Zain)</small></span>
+    <!-- ===== Hero ===== -->
+    <header id="home" class="hero">
+      <div class="hero-inner">
+        <p class="hero-kicker">The Wedding of</p>
+        <h1 class="hero-names">
+          <span id="hero-groom">Achmad Faris Zubaidi</span>
+          <span class="hero-and">&amp;</span>
+          <span id="hero-bride">Arifah Zain</span>
         </h1>
-        <p class="subtitle">Sabtu, 31 Januari 2026 &bull; Tarikolot, Citeureup</p>
+        <div class="hero-divider"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
+        <p class="hero-date" id="hero-date">—</p>
+        <p class="hero-place" id="hero-place">—</p>
+        <a href="#kisah" class="hero-scroll" aria-label="Gulir ke bawah">
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
       </div>
-      <div class="hero-flower-bottom"></div>
     </header>
 
-    <!-- Story -->
-    <section id="about" class="about section">
-      <div class="container section-title" data-aos="fade-up">
-        <h2 style="font-family: 'Great Vibes', cursive; font-size:2.5rem;">Perjalanan Kami</h2>
+    <!-- ===== Kisah ===== -->
+    <section id="kisah" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Kisah Kami</p>
+        <h2 class="section-title">Perjalanan Kami</h2>
       </div>
-      <div class="container" data-aos="fade-right">
-        <div class="story-card story-card-genz d-flex flex-wrap align-items-center justify-content-center"
-          style="gap:2rem;">
-          <div class="story-img-wrap text-center">
-            <img src="src/faris.jpg" alt="Achmad Faris Zubaidi" class="story-img rounded-circle"
-              style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-            <p class="story-img-caption mt-2">Zubed <i class="fa fa-car"></i></p>
-            <p class="profession-caption">Inpector</p>
+
+      <div class="couple reveal">
+        <div class="couple-card">
+          <div class="couple-photo-wrap">
+            <img id="groom-photo" src="src/faris.jpg" alt="Achmad Faris Zubaidi" loading="lazy" />
           </div>
-          <div class="story-img-wrap text-center">
-            <img src="src/zain.jpg" alt="Arifah Zain" class="story-img rounded-circle"
-              style="width:140px; height:140px; object-fit:cover; border:4px solid #e5b6d1;">
-            <p class="story-img-caption mt-2">Zain <i class="fa fa-gem"></i></p>
-            <p class="profession-caption">Dressmaker</p>
-          </div>
-          <div class="story-text" style="max-width:500px; font-family:'Montserrat',sans-serif; line-height: 1.6;">
-            <p style="font-style: italic; color: #777; font-size: 0.9rem; margin-bottom: 10px;">27 Desember 2025 —
-              Sebuah Plot Twist Terbaik.</p>
-            <p>
-              Siapa sangka, di balik doa-doa yang terucap di sudut pondok, sebuah takdir besar sedang dirancang. Tanpa
-              persiapan dekorasi mewah, tanpa sesi foto <i>pre-wedding</i>, kami melangkah dengan penuh keyakinan atas
-              restu sang Guru.
-            </p>
-            <p>
-              Nama itu baru benar-benar terucap di lisan saat akad tiba. Kami dipertemukan sebagai dua orang asing yang
-              langsung mengikat janji suci. Dari ketidaktahuan, menjadi sebuah pengabdian.
-            </p>
-            <p>
-              Perkenalan sesungguhnya justru dimulai setelah kata <b>"Sah"</b> berkumandang. Langkah pertama kami bukan
-              menuju pelaminan pesta, melainkan menuju KUA untuk mencatatkan cinta di mata negara. Sebuah awal yang
-              sederhana, namun penuh makna.
-            </p>
-          </div>
+          <p class="couple-nickname" id="groom-nick">Zubed</p>
+          <p class="couple-name" id="groom-name">Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.</p>
+          <p class="couple-role">Mempelai Pria</p>
         </div>
+        <div class="couple-amp">&amp;</div>
+        <div class="couple-card">
+          <div class="couple-photo-wrap">
+            <img id="bride-photo" src="src/zain.jpg" alt="Arifah Zain" loading="lazy" />
+          </div>
+          <p class="couple-nickname" id="bride-nick">Zain</p>
+          <p class="couple-name" id="bride-name">Arifah Zain, S.Pd.</p>
+          <p class="couple-role">Mempelai Wanita</p>
+        </div>
+      </div>
+
+      <div class="story reveal">
+        <p class="story-kicker" id="story-kicker"></p>
+        <div id="story-body"></div>
       </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="gallery section" data-aos="fade-left">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="section-header">
-          <h2 class="section-title"
-            style="font-family:'Great Vibes',cursive; color:#a0527a; font-size:2.2rem; border-bottom:2px solid #e9b384; display:inline-block; padding-bottom:0.2em;">
-            Galeri Kenangan
-          </h2>
-        </div>
-        <div class="row gy-4 justify-content-center">
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img1.jpg" class="img-fluid rounded-4" alt="Gallery 1" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img2.jpg" class="img-fluid rounded-4" alt="Gallery 2" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img3.jpg" class="img-fluid rounded-4" alt="Gallery 3" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img4.jpg" class="img-fluid rounded-4" alt="Gallery 4" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img5.jpg" class="img-fluid rounded-4" alt="Gallery 5" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img6.jpg" class="img-fluid rounded-4" alt="Gallery 6" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img7.jpg" class="img-fluid rounded-4" alt="Gallery 7" style="transition:transform 0.2s;">
-            </div>
-          </div>
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="gallery-item h-100 rounded-4 shadow-sm" style="background:#fff; overflow:hidden;">
-              <img src="src/img8.jpg" class="img-fluid rounded-4" alt="Gallery 8" style="transition:transform 0.2s;">
-            </div>
-          </div>
-        </div>
+    <!-- ===== Acara ===== -->
+    <section id="acara" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Acara</p>
+        <h2 class="section-title">Detail Acara</h2>
       </div>
+
+      <!-- Status banner dinamis -->
+      <div id="event-status" class="event-status reveal"></div>
+
+      <!-- Countdown -->
+      <div id="countdown" class="countdown reveal"></div>
+
+      <div id="event-cards" class="event-grid"></div>
     </section>
 
-    <!-- Modal Gallery -->
-    <div id="gallery-modal" class="modal">
-      <span class="close">&times;</span>
-      <img class="modal-content" id="modal-img">
+    <!-- ===== Galeri ===== -->
+    <section id="galeri" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Gallery</p>
+        <h2 class="section-title">Galeri Kenangan</h2>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+      <button class="lightbox-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      <button class="lightbox-nav prev" aria-label="Foto sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+      <img id="lightbox-img" src="" alt="" />
+      <button class="lightbox-nav next" aria-label="Foto berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+      <p id="lightbox-counter" class="lightbox-counter"></p>
     </div>
 
-    <!-- Events Section -->
-    <section id="events" class="events section">
-      <div class="container" data-aos="fade-up">
-        <div class="row justify-content-center">
-          <!-- Tunangan -->
-          <div class="col-md-6 d-flex align-items-stretch">
-            <div class="card shadow-sm border-0 rounded-4" style="background:#fff;">
-              <div class="card-img">
-                <img
-                  src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw2gZ1nHxY0dq8tzTFJWk74q6H-7HaxTnjnhT1_l_-Jk-Fmvts_0REoZoLhMuBI-J2Bh3ljjq6WhoOovTAa6mh4s4fUtAxqs5Iwk6DOxEv6MO95Td6oFn-52IgqqjYPL7xb2gwMaA=s1031-k-no"
-                  alt="Tunangan Pria & Wanita"
-                  style="border-radius:1.5rem 1.5rem 0 0; object-fit:cover; width:100%; height:220px;">
-              </div>
-              <div class="card-body text-center">
-                <h3 class="card-title" style="font-family:'Great Vibes',cursive;color:#a0527a;font-size:2rem;">Acara
-                  Akad</h3>
-                <p class="fst-italic">Sabtu, 27 Desember 2025<br><span>Pukul
-                    13.30 WIB</span></p>
-                <p class="card-text">Momen awal perjalanan kami, mempertemukan dua keluarga untuk saling mengenal dan
-                  mengikat janji menuju masa depan bersama.</p>
-                <div class="mb-2">
-                  <i class="bi bi-geo-alt"></i> Baitul Muttaqien of Sirrul Albab Foundation<br>
-                  <span style="font-size:0.95em;">92JV+R2F, Jl. Kamboja, Jogomerto, Kec. Tanjunganom, Kabupaten Nganjuk,
-                    Jawa Timur 64482</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Nikah -->
-          <div class="col-md-6 d-flex align-items-stretch">
-            <div class="card shadow-sm border-0 rounded-4" style="background:#fff;">
-              <div class="card-img">
-                <img
-                  src="https://lh3.googleusercontent.com/geougc-cs/AMBA38sBPGkCEBw9Hc-OLxFdKvfd3J9vv1g-ZcTb6-Df6YHH34j19c2EHw5iB_lh2ETRHZYJ2Tj1OG_us_p2gvrqYWeU00CbAonE05tDPVEcybuy9Jz0u3i-EgYFSOgolqIAl4r9dss=s1024-v1"
-                  alt="Pernikahan Pria & Wanita"
-                  style="border-radius:1.5rem 1.5rem 0 0; object-fit:cover; width:100%; height:220px;">
-              </div>
-              <div class="card-body text-center">
-                <h3 class="card-title" style="font-family:'Great Vibes',cursive;color:#a0527a;font-size:2rem;">
-                  Resepsi Pernikahan</h3>
-                <p class="fst-italic">Sabtu, 31 Januari 2026<br><span>Pukul
-                    13.00 WIB - Selesai</span></p>
-                <p class="card-text">Dengan penuh syukur dan cinta, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan
-                  memberikan doa restu di hari bahagia kami.</p>
-                <div class="mb-2">
-                  <i class="bi bi-geo-alt"></i> KUA Citeureup<br>
-                  <span style="font-size:0.95em;">Jl. RE Sulaeman No.36-37, Puspanegara, Kec. Citeureup, Kabupaten
-                    Bogor, Jawa Barat 16810</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- ===== Media (Prewedding & Streaming) ===== -->
+    <section id="media" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Media</p>
+        <h2 class="section-title">Prewedding &amp; Live Streaming</h2>
+        <p class="section-sub">Saksikan rangkaian prewedding dan siaran langsung acara kami.</p>
       </div>
-    </section><!-- /Events Section -->
-
-    <!-- Gift -->
-    <section id="gift" data-aos="fade-up">
-      <h2>Amplop Digital</h2>
-      <div class="gift">
-        <div class="gift-card">
-          <i class="fa fa-university"></i>
-          <p>Rekening BNI: <strong id="accNumber">1348542066</strong></p>
-          <button id="copyBtn" class="btn-genz mt-2" onclick="copyAcc()"><i class="fa fa-copy"></i> Salin</button>
+      <div class="media-grid">
+        <div class="media-card reveal">
+          <div class="media-frame" data-youtube>
+            <!-- iframe YouTube dimuat lazy oleh app.js -->
+            <a id="youtube-facade" class="media-facade" href="#" target="_blank" rel="noopener">
+              <i class="fa-brands fa-youtube"></i>
+              <span>Tonton Video Prewedding</span>
+            </a>
+          </div>
+          <a id="youtube-link" class="media-link" href="#" target="_blank" rel="noopener">
+            <i class="fa-brands fa-youtube"></i> <span id="youtube-channel"></span>
+          </a>
         </div>
-        <p>
-          <script type='text/javascript'
-            src='https://edge-cdn.trakteer.id/js/trbtn-overlay.min.js?v=14-05-2025'></script>
-          <script type='text/javascript'
-            class='troverlay'>(function () { var trbtnId = trbtnOverlay.init('Dompet Digital', '#2196F3', 'https://trakteer.id/hunty/tip/embed/modal', 'https://trakteer.id/images/mix/coffee.png', '40', 'inline'); trbtnOverlay.draw(trbtnId); })();</script>
-        </p>
-        <small class="gift-note">Terima kasih atas doa, restu, dan kehadiran Bapak/Ibu/Saudara/i yang menjadi bagian
-          dari kebahagiaan kami <span style="color:#e9b384;">&#10084;</span></small>
+        <div class="media-card reveal">
+          <div class="media-frame media-tiktok">
+            <blockquote class="tiktok-embed" id="tiktok-embed" cite="" data-unique-id="" data-embed-from="embed_page"
+              data-embed-type="creator">
+              <section>
+                <a id="tiktok-link" href="#" target="_blank" rel="noopener"></a>
+              </section>
+            </blockquote>
+          </div>
+          <a id="tiktok-profile" class="media-link" href="#" target="_blank" rel="noopener">
+            <i class="fa-brands fa-tiktok"></i> <span id="tiktok-handle"></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Location -->
-    <section id="location" data-aos="fade-up">
-      <h2>Lokasi Acara</h2>
-      <p class="location-text">Datang dan rayakan bersama kami di tempat yang penuh berkah ✨</p>
-      <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
-        <iframe style="border:0; width: 100%; height: 370px;"
-          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15857.162084802332!2d106.87385600909498!3d-6.484844837104644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c049026dcfef%3A0x2f513710bf04ffa!2sKUA%20Citeureup!5e0!3m2!1sid!2sid!4v1768456347174!5m2!1sid!2sid"
-          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade" title="Lokasi Acara Pernikahan - UPT PKB Gresik"></iframe>
+    <!-- ===== Amplop Digital ===== -->
+    <section id="amplop" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Amplop Digital</p>
+        <h2 class="section-title">Kirim Kado Digital</h2>
+        <p class="section-sub">Kehadiran dan doa restu Bapak/Ibu sudah lebih dari cukup. Namun jika berkenan,
+          anda dapat mengirim tanda kasih melalui amplop digital di bawah ini.</p>
       </div>
-      <div class="btn-wrap">
-        <a class="btn-map btn-genz" href="https://maps.app.goo.gl/1N13bscMHAhfWtvMA" target="_blank">
-          <i class="fa fa-map-marked-alt"></i> Buka di Google Maps
+
+      <div class="gift-wrap reveal">
+        <div class="gift-tabs" role="tablist" id="gift-tabs"></div>
+        <div id="gift-panels"></div>
+
+        <div class="gift-trakteer" id="trakteer-slot"></div>
+
+        <p class="gift-note">Terima kasih atas doa, restu, dan kehadiran Bapak/Ibu/Saudara/i yang menjadi bagian
+          dari kebahagiaan kami.</p>
+      </div>
+    </section>
+
+    <!-- ===== Lokasi ===== -->
+    <section id="lokasi" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Lokasi</p>
+        <h2 class="section-title">Lokasi Acara</h2>
+        <p class="section-sub">Datang dan rayakan bersama kami di tempat yang penuh berkah.</p>
+      </div>
+
+      <div class="map-wrap reveal">
+        <iframe id="map-iframe" src="" title="Lokasi acara pernikahan" loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a id="map-link" class="btn btn-outline" href="#" target="_blank" rel="noopener">
+          <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
         </a>
       </div>
     </section>
 
-    <!-- RSVP -->
-    <section id="rsvp" data-aos="fade-up">
-      <h2>Konfirmasi Kehadiran</h2>
-      <div class="rsvp">
-        <div id="rsvpMessage" class="hidden"></div>
-        <form id="rsvpForm" onsubmit="sendWA(event)">
-          <input type="text" id="rsvp-name" name="name" placeholder="Namamu" required class="input-genz" />
-          <label for="attendance-select" class="visually-hidden">Konfirmasi Kehadiran</label>
-          <select id="attendance-select" name="attendance" required class="input-genz"
-            onchange="handleAttendanceChange(this)">
-            <option value="Hadir">Hadir</option>
-            <option value="Tidak Hadir">Tidak Hadir</option>
-          </select>
-          <input type="number" name="guests" id="guestsInput" placeholder="Jumlah tamu" min="1" required
-            class="input-genz" />
-          <textarea name="message" placeholder="Ucapan atau pesan untuk kami (opsional)" class="input-genz"></textarea>
-          <button type="submit" class="btn-genz mt-2"><i class="fa fa-paper-plane"></i> Kirim via WhatsApp</button>
-          <button type="button" id="invite-friend-btn" class="btn-genz mt-2"><i class="fa fa-user-plus"></i> Undang
-            Teman</button>
+    <!-- ===== RSVP ===== -->
+    <section id="rsvp" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">RSVP</p>
+        <h2 class="section-title">Konfirmasi Kehadiran</h2>
+        <p class="section-sub">Mohon konfirmasi kehadiran anda sebelum hari acara.</p>
+      </div>
+
+      <div class="rsvp-wrap reveal">
+        <div id="rsvp-message" class="form-message" hidden></div>
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="rsvp-name">Nama Lengkap</label>
+            <input type="text" id="rsvp-name" name="name" placeholder="Nama anda" required />
+          </div>
+          <div class="field">
+            <label for="rsvp-attendance">Konfirmasi Kehadiran</label>
+            <select id="rsvp-attendance" name="attendance" required>
+              <option value="" disabled selected>Pilih kehadiran</option>
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+          </div>
+          <div class="field" id="guests-field" hidden>
+            <label for="rsvp-guests">Jumlah Tamu</label>
+            <input type="number" id="rsvp-guests" name="guests" min="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="rsvp-message-input">Ucapan / Doa <span class="optional">(opsional)</span></label>
+            <textarea id="rsvp-message-input" name="message" rows="4"
+              placeholder="Tuliskan ucapan dan doa untuk kami"></textarea>
+          </div>
+          <div class="rsvp-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
+            </button>
+            <button type="button" id="share-link-btn" class="btn btn-outline">
+              <i class="fa-solid fa-link"></i> Buat Link Undangan
+            </button>
+          </div>
         </form>
+
+        <div class="guestbook">
+          <h3 class="guestbook-title">Buku Ucapan</h3>
+          <ul id="guestbook-list" class="guestbook-list"></ul>
+          <p id="guestbook-empty" class="guestbook-empty">Belum ada ucapan. Jadilah yang pertama!</p>
+        </div>
       </div>
     </section>
-
-    <!-- Invite Friend Modal -->
-    <div id="invite-modal" class="modal">
-      <div class="modal-content-invite">
-        <span class="close-invite">&times;</span>
-        <h2>Undang Teman</h2>
-        <form id="inviteForm">
-          <input type="text" id="friend-name" placeholder="Nama Teman" required class="input-genz" />
-          <button type="submit" class="btn-genz mt-2">Kirim Undangan</button>
-        </form>
-      </div>
-    </div>
-
-    <script>
-      function handleAttendanceChange(selectElement) {
-        const guestsInput = document.getElementById('guestsInput');
-        if (selectElement.value === 'Tidak Hadir') {
-          guestsInput.value = 0;
-          guestsInput.disabled = true; // Optional: disable the input field
-        } else {
-          guestsInput.disabled = false; // Enable if "Hadir" is selected
-          // You might want to reset the value or ensure min="1" is respected here if needed
-        }
-      }
-    </script>
-
-    <!-- Video & Live Stream Section -->
-    <section id="video-embed" class="container my-5">
-      <div class="row justify-content-center g-4">
-        <div class="col-12 text-center mb-4">
-          <h2 style="font-family:'Great Vibes',cursive; color:#a0527a; font-size:2.2rem;">Prawed &amp; Streaming</h2>
-          <p class="text-secondary" style="font-family:'Montserrat',sans-serif;">Saksikan video prewedding dan live
-            streaming TikTok acara kami di bawah ini.</p>
-        </div>
-        <div class="col-12 col-lg-6">
-          <div class="video-container mb-3">
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video Pre-Wedding Pria & Wanita"
-              class="rounded-4 shadow-sm w-100" allowfullscreen
-              style="aspect-ratio:16/9; min-height:300px; border:none;">
-            </iframe>
-          </div>
-          <div class="text-center mt-2">
-            <a href="https://www.youtube.com/@bot.hunting" target="_blank" style="color:#a0527a; font-weight:bold;">
-              <i class="fab fa-youtube"></i> YouTube: @bot.hunting
-            </a>
-          </div>
-        </div>
-        <div class="col-12 col-lg-6">
-          <div class="video-container mb-3">
-            <blockquote class="tiktok-embed rounded-4 shadow-sm" cite="https://www.tiktok.com/@bot.hunting"
-              data-unique-id="bot.hunting" data-embed-from="embed_page" data-embed-type="creator"
-              style="width:100%; min-height:300px;">
-              <section>
-                <a target="_blank" href="https://www.tiktok.com/@bot.hunting?refer=creator_embed">@bot.hunting</a>
-              </section>
-            </blockquote>
-          </div>
-          <div class="text-center mt-2">
-            <a href="https://www.tiktok.com/@bot.hunting" target="_blank" style="color:#a0527a; font-weight:bold;">
-              <i class="fab fa-tiktok"></i> TikTok Live: @bot.hunting
-            </a>
-          </div>
-        </div>
-      </div>
-      <script async src="https://www.tiktok.com/embed.js"></script>
-      <script>
-        // Tambahkan title pada iframe TikTok embed jika sudah ada di DOM
-        document.addEventListener('DOMContentLoaded', function () {
-          setTimeout(function () {
-            const tiktokIframes = document.querySelectorAll('iframe[name^="__tt_embed__"]');
-            tiktokIframes.forEach(function (iframe) {
-              iframe.setAttribute('title', 'Live Streaming TikTok Pernikahan Pria & Wanita');
-            });
-          }, 1500); // Delay agar iframe sudah ter-generate
-        });
-      </script>
-    </section>
-
-    <!-- Countdown -->
-    <div class="countdown" data-aos="fade-up"></div>
 
   </main>
 
-  <!-- Footer -->
-  <footer data-aos="fade-up" class="footer">
-    <div class="footer-flower"></div>
-    <span class="footer-text">
-      &copy; 2026 Create By <a href="https://github.com/BotHunting" target="_blank"><b>Bot Hunting</b></a> <span
-        style="color:#e9b384;">&#10084;</span><br>
-      <small>Terima kasih telah menjadi bagian dari hari bahagia kami</small>
-    </span>
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p class="footer-names">Faris <span>&amp;</span> Zain</p>
+    <p class="footer-date" id="footer-date"></p>
+    <p class="footer-credit">Dibuat dengan <i class="fa-solid fa-heart"></i> oleh
+      <a href="https://github.com/BotHunting" target="_blank" rel="noopener">Bot Hunting</a>
+    </p>
   </footer>
 
-  <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    AOS.init({ duration: 900, once: true });
+  <!-- ===== Mobile Bottom Navigation ===== -->
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="#home" class="bn-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="#kisah" class="bn-item"><i class="fa-solid fa-heart"></i><span>Kisah</span></a>
+    <a href="#acara" class="bn-item"><i class="fa-solid fa-calendar-days"></i><span>Acara</span></a>
+    <a href="#galeri" class="bn-item"><i class="fa-solid fa-images"></i><span>Galeri</span></a>
+    <a href="#amplop" class="bn-item"><i class="fa-solid fa-gift"></i><span>Amplop</span></a>
+    <a href="#rsvp" class="bn-item"><i class="fa-solid fa-envelope"></i><span>RSVP</span></a>
+  </nav>
 
-    window.addEventListener('scroll', () => {
-      document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
-    });
+  <!-- ===== Share Link Modal ===== -->
+  <div id="share-modal" class="modal" role="dialog" aria-modal="true" aria-label="Buat link undangan">
+    <div class="modal-card">
+      <button class="modal-close" data-close="share-modal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      <h3>Buat Link Undangan</h3>
+      <p class="modal-sub">Masukkan nama tamu untuk membuat link personal.</p>
+      <form id="share-form">
+        <input type="text" id="share-name" placeholder="Nama tamu" required />
+        <div class="share-preview">
+          <label>Link undangan</label>
+          <div class="share-link-row">
+            <input type="text" id="share-url" readonly />
+            <button type="button" id="share-copy" class="btn btn-sm"><i class="fa-solid fa-copy"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-brands fa-whatsapp"></i> Bagikan via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
 
-    const weddingDate = new Date('2026-01-31T13:00:00').getTime();
-    const countdownEl = document.querySelector('.countdown');
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = weddingDate - now;
-      if (diff < 0) {
-        countdownEl.innerHTML = '<p>Acara sedang berlangsung 💍</p>';
-        clearInterval(timer);
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-      countdownEl.innerHTML = `
-        <div data-aos="fade-up"><span>${days}</span><p>Hari</p></div>
-        <div data-aos="fade-up" data-aos-delay="100"><span>${hours}</span><p>Jam</p></div>
-        <div data-aos="fade-up" data-aos-delay="200"><span>${minutes}</span><p>Menit</p></div>
-        <div data-aos="fade-up" data-aos-delay="300"><span>${seconds}</span><p>Detik</p></div>
-      `;
-    }
-    const timer = setInterval(updateCountdown, 1000);
-    updateCountdown();
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    function copyAcc() {
-      const acc = document.getElementById('accNumber').textContent;
-      navigator.clipboard.writeText(acc).then(() => {
-        const btn = document.getElementById('copyBtn');
-        btn.textContent = 'Tersalin!';
-        setTimeout(() => btn.innerHTML = '<i class="fa fa-copy"></i> Salin', 2000);
-      });
-    }
-
-    function sendWA(e) {
-      e.preventDefault();
-      const form = e.target;
-      const name = form.name.value;
-      const attendance = form.attendance.value;
-      const guests = form.guests.value;
-      const message = form.message.value;
-
-      const waText =
-        `Halo, saya ingin konfirmasi kehadiran untuk pernikahan:\n` +
-        `📛 >> Nama: ${name}\n` +
-        `📍 >> Kehadiran: ${attendance}\n` +
-        `👥 >> Jumlah Tamu: ${guests}\n` +
-        (message ? `📝 >> Pesan: ${message}` : '');
-
-      const waUrl = `https://wa.me/6281290320438?text=${encodeURIComponent(waText)}`;
-      window.open(waUrl, '_blank');
-      form.reset();
-      document.getElementById('rsvpMessage').innerHTML = '✅ Silakan kirim pesan konfirmasi ke WhatsApp kami!';
-      document.getElementById('rsvpMessage').classList.add('success', 'show');
-    }
-
-    // Background music control
-    const audio = document.getElementById('bg-music');
-    const toggleBtn = document.getElementById('music-toggle');
-    const icon = document.getElementById('music-icon');
-    let isPlaying = true;
-
-    window.addEventListener('DOMContentLoaded', () => {
-      audio.volume = 0.7;
-      audio.muted = false;
-      audio.play();
-    });
-
-    toggleBtn.onclick = function () {
-      if (audio.paused) {
-        audio.play();
-        icon.className = 'fa fa-volume-up';
-        isPlaying = true;
-      } else {
-        audio.pause();
-        icon.className = 'fa fa-volume-mute';
-        isPlaying = false;
-      }
-    };
-
-    // Overlay undangan logic
-    function getGuestName() {
-      const params = new URLSearchParams(window.location.search);
-      let guest = params.get('to');
-      if (!guest) {
-        guest = prompt("Masukkan nama Anda:", "Tamu Undangan") || "Tamu Undangan";
-      } else {
-        guest = decodeURIComponent(guest.replace(/\+/g, ' '));
-      }
-      return guest;
-    }
-    document.getElementById('guest-name').textContent = getGuestName();
-    document.getElementById('rsvp-name').value = getGuestName();
-
-    const overlay = document.getElementById('invitation-overlay');
-    const openBtn = document.getElementById('open-invitation-btn');
-    openBtn.onclick = function () {
-      overlay.style.opacity = '0';
-      overlay.style.pointerEvents = 'none';
-      setTimeout(() => overlay.style.display = 'none', 400);
-      if (audio.paused) audio.play();
-    };
-    document.body.style.overflow = 'hidden';
-    openBtn.addEventListener('click', () => {
-      document.body.style.overflow = '';
-    });
-
-    // Gallery Modal Logic
-    const modal = document.getElementById("gallery-modal");
-    const modalImg = document.getElementById("modal-img");
-    const galleryImages = document.querySelectorAll(".gallery-item img");
-    const span = document.getElementsByClassName("close")[0];
-
-    galleryImages.forEach(img => {
-      img.onclick = function () {
-        modal.style.display = "block";
-        modalImg.src = this.src;
-      }
-    });
-
-    span.onclick = function () {
-      modal.style.display = "none";
-    }
-
-    modal.onclick = function (event) {
-      if (event.target == modal) {
-        modal.style.display = "none";
-      }
-    }
-
-    // Invite Friend Modal Logic
-    const inviteModal = document.getElementById("invite-modal");
-    const inviteBtn = document.getElementById("invite-friend-btn");
-    const closeInvite = document.getElementsByClassName("close-invite")[0];
-    const inviteForm = document.getElementById("inviteForm");
-
-    inviteBtn.onclick = function () {
-      inviteModal.style.display = "block";
-    }
-
-    closeInvite.onclick = function () {
-      inviteModal.style.display = "none";
-    }
-
-    window.onclick = function (event) {
-      if (event.target == inviteModal) {
-        inviteModal.style.display = "none";
-      }
-    }
-
-    inviteForm.onsubmit = function (e) {
-      e.preventDefault();
-      const friendName = document.getElementById("friend-name").value;
-      const weddingLink = `https://wedding-v1-dun.vercel.app/?to=${encodeURIComponent(friendName)}`;
-      const waMessage = `Halo ${friendName}, kamu diundang ke pernikahan Faris & Zain. Buka undangannya di sini: \n\n👇🏻👇🏻👇🏻\n${weddingLink}`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
-      window.open(waUrl, '_blank');
-      inviteModal.style.display = "none";
-      inviteForm.reset();
-    }
-  </script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
 </body>
 
 </html>

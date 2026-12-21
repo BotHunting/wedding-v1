@@ -1565,6 +1565,9 @@ main, .footer { position: relative; z-index: 1; }
   filter: blur(0);
 }
 
+/* Hero breathing room fix */
+.hero { padding: 6rem 1.5rem 5rem; }
+@media (max-width: 1023px) { .hero { padding-top: 4.5rem; } }
 .hero-inner { will-change: transform; }
 .couple-photo-wrap { will-change: transform; }
 

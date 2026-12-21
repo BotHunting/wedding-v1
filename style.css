@@ -1681,6 +1681,16 @@ main, .footer { position: relative; z-index: 1; }
   to { transform: translateY(14px) scale(1.05); }
 }
 
+/* Section title ornament */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: 0.9rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
 /* Parallax safety: disable heavy effects for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; }

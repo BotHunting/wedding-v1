@@ -132,23 +132,53 @@
   const audio = $('#bg-music');
   const musicBtn = $('#music-toggle');
   const musicIcon = $('#music-icon');
+  const vinylDisc = $('#vinyl-disc');
   let musicStarted = false;
+  let fallbackTried = false;
 
   function setMusicUI(playing) {
     musicIcon.className = playing ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+    if (vinylDisc) vinylDisc.classList.toggle('is-playing', playing);
+    musicBtn.classList.toggle('is-playing', playing);
   }
+
+  function fadeInAudio() {
+    const target = cfg.music.volume;
+    const steps = 28;
+    let i = 0;
+    const t = setInterval(() => {
+      i += 1;
+      audio.volume = Math.min(target, (target * i) / steps);
+      if (i >= steps) clearInterval(t);
+    }, 50);
+  }
+
+  // Fallback ke CDN bila file musik lokal belum tersedia.
+  audio.addEventListener('error', () => {
+    if (!fallbackTried && cfg.music.fallbackSrc) {
+      fallbackTried = true;
+      audio.src = cfg.music.fallbackSrc;
+      // Coba putar ulang dari fallback bila user sudah menekan play.
+      const p = audio.play();
+      if (p && p.then) p.then(() => { setMusicUI(true); fadeInAudio(); }).catch(() => {});
+    }
+  });
 
   function startMusic() {
     if (!musicStarted) {
       audio.src = cfg.music.src;
-      audio.volume = cfg.music.volume;
+      audio.volume = 0;
       musicStarted = true;
     }
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.then === 'function') {
-      playPromise.then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+      playPromise.then(() => {
+        setMusicUI(true);
+        fadeInAudio();
+      }).catch(() => setMusicUI(false));
     } else {
       setMusicUI(true);
+      fadeInAudio();
     }
   }
 

@@ -1604,6 +1604,65 @@ main, .footer { position: relative; z-index: 1; }
 .btn-primary:hover::before,
 .btn-copy:hover::before { left: 130%; }
 
+/* Vinyl music button */
+.music-toggle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 30px rgba(44, 40, 37, 0.14), inset 0 0 0 1px rgba(176, 141, 87, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #2c2825 0 18%, transparent 19%),
+    repeating-radial-gradient(circle at 50% 50%, #3a352f 0 2px, #241f1b 2px 4px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(217, 195, 154, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+.vinyl-disc.is-playing { animation: vinylSpin 4s linear infinite; }
+
+@keyframes vinylSpin {
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-icon {
+  font-size: 0.85rem;
+  color: var(--gold-soft);
+  z-index: 1;
+}
+
+.music-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(176, 141, 87, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-toggle.is-playing .music-ripple {
+  animation: ripplePing 2.6s ease-out infinite;
+}
+
+@keyframes ripplePing {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  80%, 100% { transform: scale(1.35); opacity: 0; }
+}
+
 /* Parallax safety: disable heavy effects for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; }

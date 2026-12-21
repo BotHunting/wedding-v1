@@ -120,10 +120,12 @@ window.WEDDING = {
     defaultGuestName: 'Tamu Undangan',
   },
 
-  // Musik latar
+  // Musik latar — file lokal utama, fallback CDN bila file belum ada.
+  // Taruh file mp3 di: src/audio/wedding-bgm.mp3
   music: {
-    src: 'https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/marry-you.mp3?v=1747743840176',
-    volume: 0.7,
+    src: 'src/audio/wedding-bgm.mp3',
+    fallbackSrc: 'https://cdn.glitch.global/acbb2462-e675-4bbe-9083-50441cd316fd/marry-you.mp3?v=1747743840176',
+    volume: 0.45,
   },
 
   // Base URL untuk generator link undangan (?to=NAMA)

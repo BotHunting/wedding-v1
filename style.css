@@ -1498,6 +1498,9 @@ main, .footer { position: relative; z-index: 1; }
   transition: transform 0.1s linear;
 }
 
+.hero-inner { will-change: transform; }
+.couple-photo-wrap { will-change: transform; }
+
 /* Parallax safety: disable heavy effects for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; }

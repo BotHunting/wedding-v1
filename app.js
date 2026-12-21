@@ -806,6 +806,7 @@
   /* ---------- Scroll progress + parallax ---------- */
 
   const progressBar = $('#scroll-progress');
+  const parallaxEls = $$('[data-parallax]');
   let scrollTicking = false;
 
   function onScrollFrame() {
@@ -814,6 +815,12 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (progressBar) {
       progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    }
+    if (!reduceMotion) {
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.dataset.parallax) || 0.1;
+        el.style.transform = `translateY(${(y * speed).toFixed(1)}px)`;
+      });
     }
   }
 

@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false;
   const cfg = window.WEDDING;
 
   // Guard: jika config gagal dimuat, minimal cover tetap bisa ditutup

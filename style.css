@@ -1483,3 +1483,12 @@ body::before {
 
 main, .footer { position: relative; z-index: 1; }
 
+/* Parallax safety: disable heavy effects for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { filter: none; }
+  .vinyl-disc.is-playing { animation: none; }
+  .music-toggle.is-playing .music-ripple { animation: none; opacity: 0; }
+  .cover::after { animation: none; }
+  #particles { display: none !important; }
+  #scroll-progress { display: none; }
+}

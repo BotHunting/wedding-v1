@@ -200,11 +200,9 @@
 
   /* ---------- Populasi konten dari config ---------- */
 
-  // Hero
-  $('#hero-groom').textContent = cfg.couple.groom.fullName;
-  $('#hero-bride').textContent = cfg.couple.bride.fullName;
-  $('#hero-groom-script').textContent = cfg.couple.groom.nickname || 'Faris';
-  $('#hero-bride-script').textContent = cfg.couple.bride.nickname || 'Zain';
+  // Hero (nama lengkap opsional — couple section menampilkan detail)
+  const hg = $('#hero-groom'); if (hg) hg.textContent = cfg.couple.groom.fullName;
+  const hb = $('#hero-bride'); if (hb) hb.textContent = cfg.couple.bride.fullName;
   $('#hero-date').textContent = cfg.weddingDateLabel;
   $('#hero-place').textContent = cfg.weddingDatePlace;
   $('#footer-date').textContent = cfg.weddingDateLabel;
@@ -232,20 +230,43 @@
   $('#bride-photo').alt = cfg.couple.bride.name;
   $('#bride-nick').textContent = cfg.couple.bride.nickname;
   $('#bride-name').textContent = cfg.couple.bride.fullName;
+  // Nama mempelai juga dirender di couple section (text-only editorial)
+  $('#groom-nick').textContent = cfg.couple.groom.nickname;
+  $('#bride-nick').textContent = cfg.couple.bride.nickname;
+
   $('#story-kicker').textContent = cfg.story.kicker || '';
-  const milestonesEl = $('#story-milestones');
-  if (milestonesEl && cfg.story.milestones) {
-    milestonesEl.innerHTML = cfg.story.milestones.map((m, i) => `
-      <div class="timeline-item ${i % 2 ? 'alt' : ''}">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-card">
-          <p class="timeline-date">${escapeHtml(m.date || '')}</p>
-          <p class="timeline-tag">${escapeHtml(m.tag || '')}</p>
-          <h3 class="timeline-title">${escapeHtml(m.title || '')}</h3>
-          <p class="timeline-text">${escapeHtml(m.text || '')}</p>
-        </div>
-      </div>`).join('');
+  const galleryQuoteEl = $('#gallery-memory-quote');
+  if (galleryQuoteEl) galleryQuoteEl.textContent = cfg.galleryMemoryQuote || '';
+
+  // Our Love Story — slider 1/3 dengan navigasi
+  const storyMilestones = cfg.story.milestones || [];
+  let storyIndex = 0;
+  const storySlide = $('#story-slide');
+  const storyCounter = $('#story-counter');
+
+  function renderStorySlide() {
+    const m = storyMilestones[storyIndex];
+    if (!m || !storySlide) return;
+    storySlide.innerHTML = `
+      <div class="story-card">
+        <p class="story-card-date">${escapeHtml(m.date || '')}</p>
+        <p class="story-card-tag">${escapeHtml(m.tag || '')}</p>
+        <h3 class="story-card-title">${escapeHtml(m.title || '')}</h3>
+        <p class="story-card-text">${escapeHtml(m.text || '')}</p>
+      </div>`;
+    if (storyCounter) storyCounter.textContent = `${storyIndex + 1} / ${storyMilestones.length}`;
   }
+
+  function storyGo(dir) {
+    storyIndex = (storyIndex + dir + storyMilestones.length) % storyMilestones.length;
+    renderStorySlide();
+  }
+
+  const storyPrev = $('#story-prev');
+  const storyNext = $('#story-next');
+  if (storyPrev) storyPrev.addEventListener('click', () => storyGo(-1));
+  if (storyNext) storyNext.addEventListener('click', () => storyGo(1));
+  renderStorySlide();
 
   /* ---------- Event status & countdown ---------- */
 
@@ -819,14 +840,13 @@
     }
   });
 
-  /* ---------- Navigasi: scrollspy, reveal, navbar ---------- */
+  /* ---------- Navigasi: scrollspy, reveal ---------- */
 
-  const navbar = $('#navbar');
+  const panelRight = $('.panel-right');
   const sections = $$('main .section, main header');
   const navMap = new Map();
 
-  $$('.nav-links a').forEach((a) => navMap.set(a.getAttribute('href').slice(1), a));
-  $$('.bn-item').forEach((a) => {
+  $$('.bn-item, .vnav-item').forEach((a) => {
     const id = a.getAttribute('href').slice(1);
     if (!navMap.has(id)) navMap.set(id, []);
     const arr = navMap.get(id);
@@ -835,6 +855,8 @@
   // Section tanpa nav item sendiri mewarisi highlight tetangga terdekat
   if (navMap.has('kisah')) navMap.set('story', navMap.get('kisah'));
   if (navMap.has('home')) navMap.set('quote', navMap.get('home'));
+  if (navMap.has('kisah')) navMap.set('lokasi', navMap.get('kisah'));
+  if (navMap.has('galeri')) navMap.set('media', navMap.get('galeri'));
 
   function setActiveNav(id) {
     navMap.forEach((targets, key) => {
@@ -850,11 +872,6 @@
   }, { rootMargin: '-40% 0px -55% 0px' });
 
   sections.forEach((s) => { if (s.id) scrollSpy.observe(s); });
-
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('is-scrolled', window.scrollY > 40);
-  }, { passive: true });
-  navbar.classList.toggle('is-scrolled', window.scrollY > 40);
 
   // Reveal on scroll
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -882,23 +899,22 @@
       return;
     }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const host = canvas.parentElement || document.body;
     let w = 0;
     let h = 0;
 
     function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = host.clientWidth || window.innerWidth;
+      h = host.clientHeight || window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    const count = Math.min(42, Math.floor(window.innerWidth / 32));
+    const count = Math.min(42, Math.floor((host.clientWidth || 400) / 14));
     const particles = Array.from({ length: count }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
+      x: Math.random() * (host.clientWidth || 400),
+      y: Math.random() * (host.clientHeight || 800),
       r: Math.random() * 2.1 + 0.6,
       vy: -(Math.random() * 0.22 + 0.07),
       phase: Math.random() * Math.PI * 2,
@@ -938,32 +954,43 @@
   }
 
   /* ---------- Scroll progress + parallax ---------- */
+  // Di desktop, panel kanan (.panel-right) yang scroll; di mobile, window.
 
   const progressBar = $('#scroll-progress');
   const parallaxEls = $$('[data-parallax]');
   let scrollTicking = false;
 
+  function activeScroller() {
+    if (panelRight && panelRight.scrollHeight > panelRight.clientHeight + 8) {
+      return panelRight;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+
   function onScrollFrame() {
     scrollTicking = false;
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const el = activeScroller();
+    const y = el === panelRight ? panelRight.scrollTop : window.scrollY;
+    const max = el.scrollHeight - el.clientHeight;
     if (progressBar) {
       progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     }
     if (!reduceMotion) {
-      parallaxEls.forEach((el) => {
-        const speed = parseFloat(el.dataset.parallax) || 0.1;
-        el.style.transform = `translateY(${(y * speed).toFixed(1)}px)`;
+      parallaxEls.forEach((p) => {
+        const speed = parseFloat(p.dataset.parallax) || 0.1;
+        p.style.transform = `translateY(${(y * speed).toFixed(1)}px)`;
       });
     }
   }
 
-  window.addEventListener('scroll', () => {
+  const onScroll = () => {
     if (!scrollTicking) {
       scrollTicking = true;
       requestAnimationFrame(onScrollFrame);
     }
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (panelRight) panelRight.addEventListener('scroll', onScroll, { passive: true });
   onScrollFrame();
 
   initParticles();

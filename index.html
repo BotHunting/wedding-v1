@@ -4,357 +4,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faris &amp; Zain â€” Undangan Pernikahan</title>
+  <title>Faris &amp; Zain — Undangan Pernikahan</title>
   <meta name="description" content="Undangan pernikahan digital Faris & Zain" />
   <link rel="icon" type="image/png" href="src/logo/lo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-  <!-- SVG symbols: monogram frame & botanical ornament -->
+  <!-- SVG symbols: botanical ornament -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="botanical" viewBox="0 0 140 140">
-        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-          <path d="M8 132 C 34 96, 62 66, 128 10" opacity="0.9"/>
-          <path d="M30 108 C 44 100, 56 92, 66 82" opacity="0.55"/>
-          <path d="M52 84 C 64 78, 74 70, 82 60" opacity="0.55"/>
-          <path d="M76 58 C 86 52, 94 44, 100 34" opacity="0.55"/>
-          <ellipse cx="30" cy="104" rx="10" ry="4.5" transform="rotate(-38 30 104)" fill="currentColor" stroke="none" opacity="0.8"/>
-          <ellipse cx="52" cy="82" rx="10" ry="4.5" transform="rotate(-38 52 82)" fill="currentColor" stroke="none" opacity="0.8"/>
-          <ellipse cx="74" cy="60" rx="10" ry="4.5" transform="rotate(-38 74 60)" fill="currentColor" stroke="none" opacity="0.8"/>
-          <ellipse cx="96" cy="38" rx="10" ry="4.5" transform="rotate(-38 96 38)" fill="currentColor" stroke="none" opacity="0.8"/>
-          <ellipse cx="112" cy="20" rx="9" ry="4" transform="rotate(-38 112 20)" fill="currentColor" stroke="none" opacity="0.7"/>
-          <circle cx="128" cy="10" r="3.2" fill="currentColor" stroke="none"/>
-        </g>
-      </symbol>
-      <symbol id="botanical-flip" viewBox="0 0 140 140">
-        <use href="#botanical" transform="scale(-1,1) translate(-140,0)"/>
-      </symbol>
-    </defs>
+    <symbol id="botanical" viewBox="0 0 140 140">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M8 132 C 34 96, 62 66, 128 10" opacity="0.9"/>
+        <path d="M30 108 C 44 100, 56 92, 66 82" opacity="0.55"/>
+        <path d="M52 84 C 64 78, 74 70, 82 60" opacity="0.55"/>
+        <path d="M76 58 C 86 52, 94 44, 100 34" opacity="0.55"/>
+        <ellipse cx="30" cy="104" rx="10" ry="4.5" transform="rotate(-38 30 104)" fill="currentColor" stroke="none" opacity="0.8"/>
+        <ellipse cx="52" cy="82" rx="10" ry="4.5" transform="rotate(-38 52 82)" fill="currentColor" stroke="none" opacity="0.8"/>
+        <ellipse cx="74" cy="60" rx="10" ry="4.5" transform="rotate(-38 74 60)" fill="currentColor" stroke="none" opacity="0.8"/>
+        <ellipse cx="96" cy="38" rx="10" ry="4.5" transform="rotate(-38 96 38)" fill="currentColor" stroke="none" opacity="0.8"/>
+        <ellipse cx="112" cy="20" rx="9" ry="4" transform="rotate(-38 112 20)" fill="currentColor" stroke="none" opacity="0.7"/>
+        <circle cx="128" cy="10" r="3.2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="botanical-flip" viewBox="0 0 140 140">
+      <use href="#botanical" transform="scale(-1,1) translate(-140,0)"/>
+    </symbol>
   </svg>
 
   <!-- Scroll progress bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Ambient particles (golden dust) -->
-  <canvas id="particles" aria-hidden="true"></canvas>
-
   <!-- ===== Opening Cover ===== -->
   <div id="cover" class="cover" role="dialog" aria-modal="true" aria-label="Sampul undangan">
-    <div class="cover-frame">
-      <svg class="botanical cover-bot-tl" aria-hidden="true"><use href="#botanical"/></svg>
-      <svg class="botanical cover-bot-br" aria-hidden="true"><use href="#botanical-flip"/></svg>
-      <div class="cover-inner">
-        <p class="micro-label">Undangan Pernikahan</p>
-        <p class="monogram monogram-cover">F<span>&amp;</span>Z</p>
-        <div class="cover-arch">
-          <img src="src/logo/tumnail.png" alt="Faris & Zain" />
-        </div>
-        <p class="cover-to">Kepada Yth.</p>
-        <p id="guest-name" class="cover-guest">Tamu Undangan</p>
-        <button id="open-invitation-btn" class="btn btn-gold">
-          <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
-        </button>
-        <p class="cover-hint">Ketuk tombol di atas untuk membuka undangan</p>
+    <div class="cover-inner">
+      <p class="micro-label">Undangan Pernikahan</p>
+      <p class="monogram monogram-cover">F<span>&amp;</span>Z</p>
+      <div class="cover-arch">
+        <img src="src/logo/tumnail.png" alt="Faris & Zain" />
       </div>
+      <p class="cover-to">Kepada Yth.</p>
+      <p id="guest-name" class="cover-guest">Tamu Undangan</p>
+      <button id="open-invitation-btn" class="btn btn-rose">
+        <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
+      </button>
+      <p class="cover-hint">Ketuk tombol di atas untuk membuka undangan</p>
     </div>
+    <svg class="botanical cover-bot-tl" aria-hidden="true"><use href="#botanical"/></svg>
+    <svg class="botanical cover-bot-br" aria-hidden="true"><use href="#botanical-flip"/></svg>
   </div>
 
-  <!-- ===== Background Music ===== -->
-  <audio id="bg-music" loop preload="none"></audio>
-  <button id="music-toggle" class="music-toggle" aria-label="Putar / jeda musik">
-    <span class="vinyl-disc" id="vinyl-disc">
-      <span class="vinyl-grooves"></span>
-      <i id="music-icon" class="fa-solid fa-music vinyl-icon"></i>
-    </span>
-    <span class="music-ripple" aria-hidden="true"></span>
-  </button>
+  <!-- ===== Glass Wonder Split Layout ===== -->
+  <div class="layout">
 
-  <!-- ===== Desktop Navbar ===== -->
-  <nav id="navbar" class="navbar" aria-label="Navigasi utama">
-    <div class="nav-inner">
-      <a href="#home" class="nav-brand"><span class="nav-monogram">F<span>&amp;</span>Z</span></a>
-      <ul class="nav-links">
-        <li><a href="#home">Beranda</a></li>
-        <li><a href="#kisah">Kisah</a></li>
-        <li><a href="#acara">Acara</a></li>
-        <li><a href="#galeri">Galeri</a></li>
-        <li><a href="#media">Media</a></li>
-        <li><a href="#amplop">Amplop</a></li>
-        <li><a href="#lokasi">Lokasi</a></li>
-        <li><a href="#rsvp">RSVP</a></li>
-      </ul>
-    </div>
-  </nav>
+    <!-- Kolom kiri: panel foto fixed (desktop) / hero (mobile) -->
+    <aside class="stage-left">
+      <div class="stage-left-bg" style="background-image:url('src/couple/zain.jpg')"></div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="stage-left-shade" aria-hidden="true"></div>
 
-  <main id="main">
-
-    <!-- ===== Hero ===== -->
-    <header id="home" class="hero">
-      <svg class="botanical hero-bot-left" aria-hidden="true"><use href="#botanical"/></svg>
-      <svg class="botanical hero-bot-right" aria-hidden="true"><use href="#botanical-flip"/></svg>
-      <div class="hero-inner" data-parallax="0.1">
-        <p class="micro-label">The Wedding Of</p>
-        <h1 class="hero-names">
-          <span class="hero-script" id="hero-groom-script">Faris</span>
-          <span class="hero-and-script">&amp;</span>
-          <span class="hero-script" id="hero-bride-script">Zain</span>
-        </h1>
-        <p class="hero-fullnames">
-          <span id="hero-groom">Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.</span>
-          <span class="sep">Â·</span>
-          <span id="hero-bride">Arifah Zain, S.Pd.</span>
-        </p>
-        <div class="hero-divider"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
-        <p class="hero-date-big" id="hero-date-big">31 . 01 . 26</p>
-        <p class="hero-date-full" id="hero-date">Sabtu, 31 Januari 2026</p>
-        <p class="hero-place" id="hero-place">Citeureup, Bogor</p>
-
-        <div id="hero-countdown" class="hero-countdown"></div>
-
-        <a href="#kisah" class="hero-scroll" aria-label="Gulir ke bawah">
-          <i class="fa-solid fa-chevron-down"></i>
-        </a>
-      </div>
-    </header>
-
-    <!-- ===== Quote / Ayat (dark burgundy block) ===== -->
-    <section id="quote" class="quote-section dark-section">
-      <div class="quote-inner reveal">
-        <p class="micro-label light">Mereka yang Beriman</p>
-        <p class="quote-arabic" id="quote-arabic" dir="rtl"></p>
-        <p class="quote-ref" id="quote-ref"></p>
-        <div class="quote-frame">
-          <p class="quote-translation" id="quote-translation"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Bride & Groom (arch frames) ===== -->
-    <section id="kisah" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Mempelai</p>
-        <h2 class="section-title">The Bride &amp; Groom</h2>
+      <div class="stage-left-meta">
+        <p class="stage-mono">F <span>&amp;</span> Z</p>
+        <p class="stage-sub">The Wedding Of</p>
       </div>
 
-      <div class="couple">
-        <div class="couple-card reveal">
-          <div class="arch-frame" data-parallax="0.05">
-            <img id="groom-photo" src="src/couple/faris.jpg" alt="Achmad Faris Zubaidi" loading="lazy" />
+      <!-- Musik melayang di pojok kanan atas panel foto -->
+      <button id="music-toggle" class="music-toggle" aria-label="Putar / jeda musik">
+        <span class="vinyl-disc" id="vinyl-disc">
+          <span class="vinyl-grooves"></span>
+          <i id="music-icon" class="fa-solid fa-music vinyl-icon"></i>
+        </span>
+        <span class="music-ripple" aria-hidden="true"></span>
+      </button>
+
+      <audio id="bg-music" loop preload="none"></audio>
+    </aside>
+
+    <!-- Floating vertical navigation (desktop, di garis batas kolom) -->
+    <nav class="vnav" aria-label="Navigasi vertikal">
+      <a href="#kisah" class="vnav-item" data-tip="Couple"><i class="fa-solid fa-heart"></i><span class="vnav-label">Couple</span></a>
+      <a href="#galeri" class="vnav-item" data-tip="Galleries"><i class="fa-solid fa-images"></i><span class="vnav-label">Galleries</span></a>
+      <a href="#acara" class="vnav-item" data-tip="Date"><i class="fa-solid fa-calendar-days"></i><span class="vnav-label">Date</span></a>
+      <a href="#lokasi" class="vnav-item" data-tip="Location"><i class="fa-solid fa-location-dot"></i><span class="vnav-label">Location</span></a>
+      <a href="#rsvp" class="vnav-item" data-tip="Wishes"><i class="fa-solid fa-envelope"></i><span class="vnav-label">Wishes</span></a>
+    </nav>
+
+    <!-- Kolom kanan: kanvas konten scrollable -->
+    <div class="panel-right">
+      <main id="main">
+
+        <!-- Hero & Monogram -->
+        <header id="home" class="panel-hero">
+          <p class="micro-label">The Wedding Of</p>
+          <p class="monogram monogram-hero">F<span>&amp;</span>Z</p>
+          <p class="hero-date-big" id="hero-date-big">31 . 01 . 26</p>
+          <p class="hero-date-full" id="hero-date">Sabtu, 31 Januari 2026</p>
+          <p class="hero-place" id="hero-place">Citeureup, Bogor</p>
+          <div id="hero-countdown" class="hero-countdown"></div>
+          <a href="#quote" class="hero-scroll" aria-label="Gulir ke bawah">
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </header>
+
+        <!-- Ayat & Doa -->
+        <section id="quote" class="quote-section">
+          <div class="reveal">
+            <p class="micro-label">Mereka yang Beriman</p>
+            <p class="quote-arabic" id="quote-arabic" dir="rtl"></p>
+            <p class="quote-ref" id="quote-ref"></p>
+            <p class="quote-translation" id="quote-translation"></p>
           </div>
-          <p class="couple-script" id="groom-nick">Zubed</p>
-          <p class="couple-name" id="groom-name">Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.</p>
-          <p class="couple-role">Mempelai Pria</p>
-        </div>
-        <div class="couple-amp" aria-hidden="true">&amp;</div>
-        <div class="couple-card reveal">
-          <div class="arch-frame" data-parallax="0.05">
-            <img id="bride-photo" src="src/couple/zain.jpg" alt="Arifah Zain" loading="lazy" />
+        </section>
+
+        <!-- The Wedding Of (Couple) -->
+        <section id="kisah" class="section">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Mempelai</p>
+            <h2 class="section-title script-title">The Wedding Of</h2>
           </div>
-          <p class="couple-script" id="bride-nick">Zain</p>
-          <p class="couple-name" id="bride-name">Arifah Zain, S.Pd.</p>
-          <p class="couple-role">Mempelai Wanita</p>
+          <div class="couple-editorial">
+            <div class="couple-person reveal">
+              <div class="couple-portrait">
+                <img id="groom-photo" src="src/couple/faris.jpg" alt="Achmad Faris Zubaidi" loading="lazy" />
+              </div>
+              <p class="couple-nick" id="groom-nick">Zubed</p>
+              <p class="couple-full" id="groom-name">Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.</p>
+              <p class="couple-role">Mempelai Pria</p>
+            </div>
+            <p class="couple-amp-script" aria-hidden="true">&amp;</p>
+            <div class="couple-person reveal">
+              <div class="couple-portrait">
+                <img id="bride-photo" src="src/couple/zain.jpg" alt="Arifah Zain" loading="lazy" />
+              </div>
+              <p class="couple-nick" id="bride-nick">Zain</p>
+              <p class="couple-full" id="bride-name">Arifah Zain, S.Pd.</p>
+              <p class="couple-role">Mempelai Wanita</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Our Love Story (slider) -->
+        <section id="story" class="section">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Perjalanan Kami</p>
+            <h2 class="section-title script-title">Our Love Story</h2>
+            <p class="section-sub" id="story-kicker"></p>
+          </div>
+          <div class="story-slider reveal" id="story-slider">
+            <div class="story-slide" id="story-slide"></div>
+            <div class="story-nav">
+              <button type="button" class="story-btn" id="story-prev" aria-label="Cerita sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+              <span class="story-counter" id="story-counter">1 / 3</span>
+              <button type="button" class="story-btn" id="story-next" aria-label="Cerita berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Precious Moment (Gallery & Media) -->
+        <section id="galeri" class="section">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Gallery</p>
+            <h2 class="section-title script-title">Precious Moment</h2>
+            <p class="section-sub" id="gallery-memory-quote"></p>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+
+          <div class="media-grid" style="margin-top:3rem;">
+            <div class="media-card reveal">
+              <div class="media-frame" data-youtube>
+                <a id="youtube-facade" class="media-facade" href="#" target="_blank" rel="noopener">
+                  <span class="facade-play"><i class="fa-solid fa-play"></i></span>
+                  <span>Tonton Video Prewedding</span>
+                  <span class="facade-hint">Ketuk untuk memutar</span>
+                </a>
+              </div>
+              <a id="youtube-link" class="media-link" href="#" target="_blank" rel="noopener">
+                <i class="fa-brands fa-youtube"></i> <span id="youtube-channel"></span>
+              </a>
+            </div>
+            <div class="media-card reveal">
+              <div class="media-frame media-tiktok">
+                <blockquote class="tiktok-embed" id="tiktok-embed" cite="" data-unique-id="" data-embed-from="embed_page"
+                  data-embed-type="creator">
+                  <section>
+                    <a id="tiktok-link" href="#" target="_blank" rel="noopener"></a>
+                  </section>
+                </blockquote>
+              </div>
+              <a id="tiktok-profile" class="media-link" href="#" target="_blank" rel="noopener">
+                <i class="fa-brands fa-tiktok"></i> <span id="tiktok-handle"></span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+          <button class="lightbox-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+          <button class="lightbox-nav prev" aria-label="Foto sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+          <img id="lightbox-img" src="" alt="" />
+          <button class="lightbox-nav next" aria-label="Foto berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+          <p id="lightbox-counter" class="lightbox-counter"></p>
         </div>
-      </div>
-    </section>
 
-    <!-- ===== Our Story (timeline) ===== -->
-    <section id="story" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Perjalanan Kami</p>
-        <h2 class="section-title">Our Story</h2>
-        <p class="section-sub" id="story-kicker"></p>
-      </div>
-      <div id="story-milestones" class="timeline"></div>
-    </section>
+        <!-- Date & Location (Event Details) -->
+        <section id="acara" class="section">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Date &amp; Location</p>
+            <h2 class="section-title script-title">Event Details</h2>
+          </div>
 
-    <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
+          <div id="event-status" class="event-status reveal"></div>
+          <div class="countdown reveal" id="countdown"></div>
+          <div id="event-cards" class="event-grid"></div>
+        </section>
 
-    <!-- ===== Acara ===== -->
-    <section id="acara" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Acara</p>
-        <h2 class="section-title">Event Details</h2>
-      </div>
-
-      <div id="event-status" class="event-status reveal"></div>
-
-      <div class="countdown reveal" id="countdown"></div>
-
-      <div id="event-cards" class="event-grid"></div>
-    </section>
-
-    <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
-
-    <!-- ===== Galeri ===== -->
-    <section id="galeri" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Gallery</p>
-        <h2 class="section-title">Galeri Kenangan</h2>
-      </div>
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </section>
-
-    <!-- Lightbox -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
-      <button class="lightbox-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-      <button class="lightbox-nav prev" aria-label="Foto sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-      <img id="lightbox-img" src="" alt="" />
-      <button class="lightbox-nav next" aria-label="Foto berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-      <p id="lightbox-counter" class="lightbox-counter"></p>
-    </div>
-
-    <!-- ===== Media (Prewedding & Streaming) ===== -->
-    <section id="media" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Media</p>
-        <h2 class="section-title">Prewedding &amp; Live Streaming</h2>
-        <p class="section-sub">Saksikan rangkaian prewedding dan siaran langsung acara kami.</p>
-      </div>
-      <div class="media-grid">
-        <div class="media-card reveal">
-          <div class="media-frame" data-youtube>
-            <a id="youtube-facade" class="media-facade" href="#" target="_blank" rel="noopener">
-              <span class="facade-play"><i class="fa-solid fa-play"></i></span>
-              <span>Tonton Video Prewedding</span>
-              <span class="facade-hint">Ketuk untuk memutar</span>
+        <section id="lokasi" class="section">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Location</p>
+            <h2 class="section-title script-title">Find Us</h2>
+            <p class="section-sub">Datang dan rayakan bersama kami di tempat yang penuh berkah.</p>
+          </div>
+          <div class="map-wrap reveal">
+            <iframe id="map-iframe" src="" title="Lokasi acara pernikahan" loading="lazy" allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a id="map-link" class="btn btn-rose" href="#" target="_blank" rel="noopener">
+              <i class="fa-solid fa-map-location-dot"></i> Petunjuk Arah
             </a>
           </div>
-          <a id="youtube-link" class="media-link" href="#" target="_blank" rel="noopener">
-            <i class="fa-brands fa-youtube"></i> <span id="youtube-channel"></span>
-          </a>
-        </div>
-        <div class="media-card reveal">
-          <div class="media-frame media-tiktok">
-            <blockquote class="tiktok-embed" id="tiktok-embed" cite="" data-unique-id="" data-embed-from="embed_page"
-              data-embed-type="creator">
-              <section>
-                <a id="tiktok-link" href="#" target="_blank" rel="noopener"></a>
-              </section>
-            </blockquote>
+        </section>
+
+        <!-- Send Your Gift (Amplop Digital) -->
+        <section id="amplop" class="section">
+          <div class="section-head reveal">
+            <p class="section-eyebrow">Amplop Digital</p>
+            <h2 class="section-title script-title">Send Your Gift</h2>
+            <p class="section-sub" style="font-family:'Great Vibes',cursive;font-size:1.5rem;color:var(--rose);">
+              kehadiran anda adalah hadiah terindah</p>
           </div>
-          <a id="tiktok-profile" class="media-link" href="#" target="_blank" rel="noopener">
-            <i class="fa-brands fa-tiktok"></i> <span id="tiktok-handle"></span>
-          </a>
-        </div>
-      </div>
-    </section>
 
-    <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
-
-    <!-- ===== Amplop Digital (dark block) ===== -->
-    <section id="amplop" class="section amplop-section dark-section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow light">Amplop Digital</p>
-        <h2 class="section-title light">Kirim Kado Digital</h2>
-        <p class="section-sub light">Kehadiran dan doa restu Bapak/Ibu sudah lebih dari cukup. Namun jika berkenan,
-          anda dapat mengirim tanda kasih melalui amplop digital di bawah ini.</p>
-      </div>
-
-      <div class="gift-wrap reveal">
-        <div class="gift-tabs" role="tablist" id="gift-tabs"></div>
-        <div id="gift-panels"></div>
-
-        <div class="gift-trakteer" id="trakteer-slot"></div>
-
-        <p class="gift-note light">Terima kasih atas doa, restu, dan kehadiran Bapak/Ibu/Saudara/i yang menjadi bagian
-          dari kebahagiaan kami.</p>
-      </div>
-    </section>
-
-    <!-- ===== Lokasi ===== -->
-    <section id="lokasi" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">Lokasi</p>
-        <h2 class="section-title">Location</h2>
-        <p class="section-sub">Datang dan rayakan bersama kami di tempat yang penuh berkah.</p>
-      </div>
-
-      <div class="map-wrap reveal">
-        <iframe id="map-iframe" src="" title="Lokasi acara pernikahan" loading="lazy" allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a id="map-link" class="btn btn-gold" href="#" target="_blank" rel="noopener">
-          <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
-        </a>
-      </div>
-    </section>
-
-    <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
-
-    <!-- ===== RSVP ===== -->
-    <section id="rsvp" class="section">
-      <div class="section-head reveal">
-        <p class="section-eyebrow">RSVP</p>
-        <h2 class="section-title">Konfirmasi Kehadiran</h2>
-        <p class="section-sub">Mohon konfirmasi kehadiran anda sebelum hari acara.</p>
-      </div>
-
-      <div class="rsvp-wrap reveal">
-        <div id="rsvp-message" class="form-message" hidden></div>
-        <form id="rsvp-form" novalidate>
-          <div class="field">
-            <label for="rsvp-name">Nama Lengkap</label>
-            <input type="text" id="rsvp-name" name="name" placeholder="Nama anda" required />
+          <div class="gift-wrap reveal">
+            <div class="gift-tabs" role="tablist" id="gift-tabs"></div>
+            <div id="gift-panels"></div>
+            <div class="gift-trakteer" id="trakteer-slot"></div>
+            <p class="gift-note">Terima kasih atas doa, restu, dan kehadiran Bapak/Ibu/Saudara/i yang menjadi bagian
+              dari kebahagiaan kami.</p>
           </div>
-          <div class="field">
-            <label for="rsvp-attendance">Konfirmasi Kehadiran</label>
-            <select id="rsvp-attendance" name="attendance" required>
-              <option value="" disabled selected>Pilih kehadiran</option>
-              <option value="Hadir">Hadir</option>
-              <option value="Tidak Hadir">Tidak Hadir</option>
-            </select>
-          </div>
-          <div class="field" id="guests-field" hidden>
-            <label for="rsvp-guests">Jumlah Tamu</label>
-            <input type="number" id="rsvp-guests" name="guests" min="1" value="1" />
-          </div>
-          <div class="field">
-            <label for="rsvp-message-input">Ucapan / Doa <span class="optional">(opsional)</span></label>
-            <textarea id="rsvp-message-input" name="message" rows="4"
-              placeholder="Tuliskan ucapan dan doa untuk kami"></textarea>
-          </div>
-          <div class="rsvp-actions">
-            <button type="submit" class="btn btn-gold">
-              <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
-            </button>
-            <button type="button" id="share-link-btn" class="btn btn-outline">
-              <i class="fa-solid fa-link"></i> Buat Link Undangan
-            </button>
-          </div>
-        </form>
+        </section>
 
-        <div class="guestbook">
-          <h3 class="guestbook-title">Buku Ucapan</h3>
-          <ul id="guestbook-list" class="guestbook-list"></ul>
-          <p id="guestbook-empty" class="guestbook-empty">Belum ada ucapan. Jadilah yang pertama!</p>
-        </div>
-      </div>
-    </section>
+        <!-- Wishes (RSVP & Buku Ucapan) -->
+        <section id="rsvp" class="section">
+          <svg class="wishes-divider" aria-hidden="true"><use href="#botanical-flip"/></svg>
+          <div class="section-head reveal">
+            <h2 class="section-title script-title big-script">Wishes</h2>
+            <p class="section-sub">Konfirmasi kehadiran dan kirimkan doa terbaik untuk kami.</p>
+          </div>
 
-  </main>
+          <div class="rsvp-wrap reveal">
+            <div id="rsvp-message" class="form-message" hidden></div>
+            <form id="rsvp-form" novalidate>
+              <div class="field">
+                <label for="rsvp-name">Nama Lengkap</label>
+                <input type="text" id="rsvp-name" name="name" placeholder="Nama anda" required />
+              </div>
+              <div class="field">
+                <label for="rsvp-attendance">Konfirmasi Kehadiran</label>
+                <select id="rsvp-attendance" name="attendance" required>
+                  <option value="" disabled selected>Pilih kehadiran</option>
+                  <option value="Hadir">Hadir</option>
+                  <option value="Tidak Hadir">Tidak Hadir</option>
+                </select>
+              </div>
+              <div class="field" id="guests-field" hidden>
+                <label for="rsvp-guests">Jumlah Tamu</label>
+                <input type="number" id="rsvp-guests" name="guests" min="1" value="1" />
+              </div>
+              <div class="field">
+                <label for="rsvp-message-input">Ucapan / Doa <span class="optional">(opsional)</span></label>
+                <textarea id="rsvp-message-input" name="message" rows="4"
+                  placeholder="Tuliskan ucapan dan doa untuk kami"></textarea>
+              </div>
+              <div class="rsvp-actions">
+                <button type="submit" class="btn btn-rose">
+                  <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
+                </button>
+                <button type="button" id="share-link-btn" class="btn btn-outline">
+                  <i class="fa-solid fa-link"></i> Buat Link Undangan
+                </button>
+              </div>
+            </form>
 
-  <!-- ===== Footer ===== -->
-  <footer class="footer">
-    <p class="monogram monogram-footer">F<span>&amp;</span>Z</p>
-    <p class="footer-names">Faris <span>&amp;</span> Zain</p>
-    <p class="footer-date" id="footer-date"></p>
-    <p class="footer-credit">Dibuat dengan <i class="fa-solid fa-heart"></i> oleh
-      <a href="https://github.com/BotHunting" target="_blank" rel="noopener">Bot Hunting</a>
-    </p>
-  </footer>
+            <div class="guestbook">
+              <h3 class="guestbook-title">Buku Ucapan</h3>
+              <ul id="guestbook-list" class="guestbook-list"></ul>
+              <p id="guestbook-empty" class="guestbook-empty">Belum ada ucapan. Jadilah yang pertama!</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p class="monogram monogram-footer">F<span>&amp;</span>Z</p>
+        <p class="footer-names">Faris <span>&amp;</span> Zain</p>
+        <p class="footer-date" id="footer-date"></p>
+        <p class="footer-credit">Dibuat dengan <i class="fa-solid fa-heart"></i> oleh
+          <a href="https://github.com/BotHunting" target="_blank" rel="noopener">Bot Hunting</a>
+        </p>
+      </footer>
+    </div>
+  </div>
 
   <!-- ===== Mobile Bottom Navigation ===== -->
   <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi bawah">
     <a href="#home" class="bn-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
     <a href="#kisah" class="bn-item"><i class="fa-solid fa-heart"></i><span>Kisah</span></a>
-    <a href="#acara" class="bn-item"><i class="fa-solid fa-calendar-days"></i><span>Acara</span></a>
     <a href="#galeri" class="bn-item"><i class="fa-solid fa-images"></i><span>Galeri</span></a>
+    <a href="#acara" class="bn-item"><i class="fa-solid fa-calendar-days"></i><span>Acara</span></a>
     <a href="#amplop" class="bn-item"><i class="fa-solid fa-gift"></i><span>Amplop</span></a>
     <a href="#rsvp" class="bn-item"><i class="fa-solid fa-envelope"></i><span>RSVP</span></a>
   </nav>
@@ -374,7 +346,7 @@
             <button type="button" id="share-copy" class="btn btn-sm"><i class="fa-solid fa-copy"></i></button>
           </div>
         </div>
-        <button type="submit" class="btn btn-gold btn-block">
+        <button type="submit" class="btn btn-rose btn-block">
           <i class="fa-brands fa-whatsapp"></i> Bagikan via WhatsApp
         </button>
       </form>

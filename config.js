@@ -134,6 +134,8 @@ window.WEDDING = {
 
   // Galeri
   gallery: [
+    'src/couple/faris.jpg',
+    'src/couple/zain.jpg',
     'src/gallery/img1.jpg',
     'src/gallery/img2.jpg',
     'src/gallery/img3.jpg',
@@ -152,6 +154,7 @@ window.WEDDING = {
   },
 
   galleryAltPrefix: 'Kenangan Faris & Zain',
+  galleryMemoryQuote: 'Setiap foto adalah bab yang tidak ingin kami ulangi.',
 
   // Kutipan / ayat — blok warna kontras
   quote: {

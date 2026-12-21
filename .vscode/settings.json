@@ -1,6 +1,6 @@
 {
     "devin.defaultMode": "bypass",
-    "devin.defaultModel": "Adaptive",
+    "devin.defaultModel": "adaptive",
     "devin.defaultThoughtLevel": "",
     "devin.defaultSpeed": ""
 }

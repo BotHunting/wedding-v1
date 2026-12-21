@@ -1505,6 +1505,36 @@ main, .footer { position: relative; z-index: 1; }
   transition: transform 0.1s linear;
 }
 
+/* Editorial section divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-divider span {
+  flex: 1;
+  max-width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft));
+}
+
+.section-divider span:last-child {
+  background: linear-gradient(90deg, var(--gold-soft), transparent);
+}
+
+.section-divider i {
+  color: var(--gold);
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.section-divider + .section { padding-top: 4.5rem; }
+
 .hero-inner { will-change: transform; }
 .couple-photo-wrap { will-change: transform; }
 

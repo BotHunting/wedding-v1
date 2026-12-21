@@ -46,7 +46,7 @@ window.WEDDING = {
       mapsEmbed: 'https://www.google.com/maps?q=Baitul+Muttaqien+Sirrul+Albab+Nganjuk&output=embed',
       mapsLink: 'https://maps.google.com/?q=Baitul+Muttaqien+Sirrul+Albab+Nganjuk',
       description: 'Momen sakral pernikahan kami. Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i di prosesi akad nikah.',
-      image: 'https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw2gZ1nHxY0dq8tzTFJWk74q6H-7HaxTnjnhT1_l_-Jk-Fmvts_0REoZoLhMuBI-J2Bh3ljjq6WhoOovTAa6mh4s4fUtAxqs5Iwk6DOxEv6MO95Td6oFn-52IgqqjYPL7xb2gwMaA=s1031-k-no',
+      image: 'src/gallery/img4.jpg',
     },
     {
       id: 'resepsi',
@@ -61,7 +61,7 @@ window.WEDDING = {
       mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15857.162084802332!2d106.87385600909498!3d-6.484844837104644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c049026dcfef%3A0x2f513710bf04ffa!2sKUA%20Citeureup!5e0!3m2!1sid!2sid!4v1768456347174!5m2!1sid!2sid',
       mapsLink: 'https://maps.app.goo.gl/1N13bscMHAhfWtvMA',
       description: 'Dengan penuh syukur dan cinta, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu di hari bahagia kami.',
-      image: 'https://lh3.googleusercontent.com/geougc-cs/AMBA38sBPGkCEBw9Hc-OLxFdKvfd3J9vv1g-ZcTb6-Df6YHH34j19c2EHw5iB_lh2ETRHZYJ2Tj1OG_us_p2gvrqYWeU00CbAonE05tDPVEcybuy9Jz0u3i-EgYFSOgolqIAl4r9dss=s1024-v1',
+      image: 'src/gallery/img7.jpg',
     },
   ],
 

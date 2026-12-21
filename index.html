@@ -293,6 +293,7 @@
     <!-- ===== RSVP ===== -->
     <section id="rsvp" class="section">
       <div class="section-head reveal">
+        <div class="head-ornament" aria-hidden="true"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
         <p class="section-eyebrow">RSVP</p>
         <h2 class="section-title">Konfirmasi Kehadiran</h2>
         <p class="section-sub">Mohon konfirmasi kehadiran anda sebelum hari acara.</p>
@@ -300,22 +301,30 @@
 
       <div class="rsvp-wrap reveal">
         <div id="rsvp-message" class="form-message" hidden></div>
-        <form id="rsvp-form" novalidate>
+        <form id="rsvp-form" class="rsvp-card" novalidate>
           <div class="field">
             <label for="rsvp-name">Nama Lengkap</label>
             <input type="text" id="rsvp-name" name="name" placeholder="Nama anda" required />
           </div>
           <div class="field">
-            <label for="rsvp-attendance">Konfirmasi Kehadiran</label>
-            <select id="rsvp-attendance" name="attendance" required>
-              <option value="" disabled selected>Pilih kehadiran</option>
-              <option value="Hadir">Hadir</option>
-              <option value="Tidak Hadir">Tidak Hadir</option>
-            </select>
+            <label id="attendance-label">Konfirmasi Kehadiran</label>
+            <input type="hidden" id="rsvp-attendance" name="attendance" value="" />
+            <div class="attendance-toggle" role="radiogroup" aria-labelledby="attendance-label">
+              <button type="button" class="att-pill" data-att="Hadir">
+                <i class="fa-solid fa-circle-check"></i><span>Hadir</span>
+              </button>
+              <button type="button" class="att-pill" data-att="Tidak Hadir">
+                <i class="fa-regular fa-circle-xmark"></i><span>Berhalangan Hadir</span>
+              </button>
+            </div>
           </div>
           <div class="field" id="guests-field" hidden>
             <label for="rsvp-guests">Jumlah Tamu</label>
-            <input type="number" id="rsvp-guests" name="guests" min="1" value="1" />
+            <div class="stepper">
+              <button type="button" class="step-btn" id="guests-minus" aria-label="Kurangi tamu">&minus;</button>
+              <input type="number" id="rsvp-guests" name="guests" min="1" value="1" inputmode="numeric" />
+              <button type="button" class="step-btn" id="guests-plus" aria-label="Tambah tamu">+</button>
+            </div>
           </div>
           <div class="field">
             <label for="rsvp-message-input">Ucapan / Doa <span class="optional">(opsional)</span></label>
@@ -323,10 +332,10 @@
               placeholder="Tuliskan ucapan dan doa untuk kami"></textarea>
           </div>
           <div class="rsvp-actions">
-            <button type="submit" class="btn btn-gold">
+            <button type="submit" class="btn btn-wa">
               <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
             </button>
-            <button type="button" id="share-link-btn" class="btn btn-outline">
+            <button type="button" id="share-link-btn" class="btn btn-ghost">
               <i class="fa-solid fa-link"></i> Buat Link Undangan
             </button>
           </div>

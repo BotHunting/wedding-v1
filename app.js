@@ -323,7 +323,7 @@
     card.className = `event-card is-${state}`;
     card.dataset.eventId = ev.id;
     card.innerHTML = `
-      <img class="event-img" src="${escapeHtml(ev.image)}" alt="${escapeHtml(ev.title)}" loading="lazy" />
+      <img class="event-img" src="${escapeHtml(ev.image)}" alt="${escapeHtml(ev.title)}" loading="lazy" onerror="this.style.display='none'" />
       <div class="event-body">
         <p class="event-category">${escapeHtml(ev.category)}</p>
         <h3 class="event-title">${escapeHtml(ev.title)}</h3>
@@ -657,13 +657,30 @@
 
   nameInput.value = guestName;
 
-  attendanceSel.addEventListener('change', () => {
-    const isHadir = attendanceSel.value === 'Hadir';
+  // Pill toggle kehadiran
+  const attPills = $$('.att-pill');
+  function setAttendance(value) {
+    attendanceSel.value = value;
+    attPills.forEach((p) => p.classList.toggle('is-active', p.dataset.att === value));
+    const isHadir = value === 'Hadir';
     guestsField.hidden = !isHadir;
     guestsInput.required = isHadir;
     if (!isHadir) guestsInput.value = '';
     else if (!guestsInput.value) guestsInput.value = '1';
-  });
+    attendanceSel.closest('.field').classList.remove('is-invalid');
+  }
+  attPills.forEach((p) => p.addEventListener('click', () => setAttendance(p.dataset.att)));
+
+  // Stepper jumlah tamu
+  const guestsMinus = $('#guests-minus');
+  const guestsPlus = $('#guests-plus');
+  function changeGuests(delta) {
+    const cur = Math.max(1, parseInt(guestsInput.value, 10) || 1);
+    guestsInput.value = Math.max(1, cur + delta);
+    guestsInput.closest('.field').classList.remove('is-invalid');
+  }
+  guestsMinus.addEventListener('click', () => changeGuests(-1));
+  guestsPlus.addEventListener('click', () => changeGuests(1));
 
   function showFormMessage(text, type) {
     rsvpMsg.textContent = text;
@@ -711,12 +728,18 @@
     empty.style.display = list.length ? 'none' : '';
     list.slice().reverse().forEach((item) => {
       const li = document.createElement('li');
+      li.className = 'gb-card';
+      const initial = (item.name || '?').trim().charAt(0).toUpperCase();
+      const isYes = item.attendance === 'Hadir';
       li.innerHTML = `
-        <div class="guestbook-name">
-          ${escapeHtml(item.name)}
-          <span class="attend ${item.attendance === 'Hadir' ? 'yes' : 'no'}">${escapeHtml(item.attendance)}</span>
-        </div>
-        ${item.message ? `<p class="guestbook-msg">${escapeHtml(item.message)}</p>` : ''}`;
+        <div class="gb-avatar" aria-hidden="true">${escapeHtml(initial)}</div>
+        <div class="gb-body">
+          <div class="guestbook-name">
+            ${escapeHtml(item.name)}
+            <span class="attend ${isYes ? 'yes' : 'no'}">${isYes ? 'Hadir' : 'Berhalangan'}</span>
+          </div>
+          ${item.message ? `<p class="guestbook-msg">${escapeHtml(item.message)}</p>` : ''}
+        </div>`;
       ul.appendChild(li);
     });
   }

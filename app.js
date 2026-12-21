@@ -415,7 +415,7 @@
     const item = document.createElement('figure');
     item.className = `gallery-item ${ratioClass(i)}`.trim();
     item.dataset.index = i;
-    item.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(cfg.galleryAltPrefix)} ${i + 1}" loading="lazy" />`;
+    item.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(cfg.galleryAltPrefix)} ${i + 1}" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'" />`;
     galleryGrid.appendChild(item);
   });
 

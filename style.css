@@ -2789,3 +2789,26 @@ body {
 @media (max-width: 1023px) {
   .section, .hero, .quote-section { scroll-margin-top: 12px; }
 }
+
+/* ============================================================
+   BUGFIX - image fit, scroll offset, overflow-x
+   ============================================================ */
+
+html, body { overflow-x: clip; }
+main, .footer, .cover-frame { overflow-x: clip; }
+
+/* Face-safe cropping: heads stay in frame */
+.arch-frame img,
+.cover-arch img,
+.gallery-item img {
+  object-position: top center;
+}
+
+/* Anchor offset: >= 80px clearance under fixed navbar */
+.section, .hero, .quote-section {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 1023px) {
+  .section, .hero, .quote-section { scroll-margin-top: 16px; }
+}
+html { scroll-padding-top: 88px; }

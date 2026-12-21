@@ -4,17 +4,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faris &amp; Zain — Undangan Pernikahan</title>
+  <title>Faris &amp; Zain â€” Undangan Pernikahan</title>
   <meta name="description" content="Undangan pernikahan digital Faris & Zain" />
-  <link rel="icon" type="image/png" href="src/lo.png" />
+  <link rel="icon" type="image/png" href="src/logo/lo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+
+  <!-- SVG symbols: monogram frame & botanical ornament -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="botanical" viewBox="0 0 140 140">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M8 132 C 34 96, 62 66, 128 10" opacity="0.9"/>
+          <path d="M30 108 C 44 100, 56 92, 66 82" opacity="0.55"/>
+          <path d="M52 84 C 64 78, 74 70, 82 60" opacity="0.55"/>
+          <path d="M76 58 C 86 52, 94 44, 100 34" opacity="0.55"/>
+          <ellipse cx="30" cy="104" rx="10" ry="4.5" transform="rotate(-38 30 104)" fill="currentColor" stroke="none" opacity="0.8"/>
+          <ellipse cx="52" cy="82" rx="10" ry="4.5" transform="rotate(-38 52 82)" fill="currentColor" stroke="none" opacity="0.8"/>
+          <ellipse cx="74" cy="60" rx="10" ry="4.5" transform="rotate(-38 74 60)" fill="currentColor" stroke="none" opacity="0.8"/>
+          <ellipse cx="96" cy="38" rx="10" ry="4.5" transform="rotate(-38 96 38)" fill="currentColor" stroke="none" opacity="0.8"/>
+          <ellipse cx="112" cy="20" rx="9" ry="4" transform="rotate(-38 112 20)" fill="currentColor" stroke="none" opacity="0.7"/>
+          <circle cx="128" cy="10" r="3.2" fill="currentColor" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="botanical-flip" viewBox="0 0 140 140">
+        <use href="#botanical" transform="scale(-1,1) translate(-140,0)"/>
+      </symbol>
+    </defs>
+  </svg>
 
   <!-- Scroll progress bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -24,16 +47,22 @@
 
   <!-- ===== Opening Cover ===== -->
   <div id="cover" class="cover" role="dialog" aria-modal="true" aria-label="Sampul undangan">
-    <div class="cover-inner">
-      <p class="cover-kicker">Undangan Pernikahan</p>
-      <h1 class="cover-names">Faris <span>&amp;</span> Zain</h1>
-      <div class="cover-divider"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
-      <p class="cover-to">Kepada Yth.</p>
-      <p id="guest-name" class="cover-guest">Tamu Undangan</p>
-      <button id="open-invitation-btn" class="btn btn-primary">
-        <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
-      </button>
-      <p class="cover-hint">Ketuk tombol di atas untuk membuka undangan</p>
+    <div class="cover-frame">
+      <svg class="botanical cover-bot-tl" aria-hidden="true"><use href="#botanical"/></svg>
+      <svg class="botanical cover-bot-br" aria-hidden="true"><use href="#botanical-flip"/></svg>
+      <div class="cover-inner">
+        <p class="micro-label">Undangan Pernikahan</p>
+        <p class="monogram monogram-cover">F<span>&amp;</span>Z</p>
+        <div class="cover-arch">
+          <img src="src/logo/tumnail.png" alt="Faris & Zain" />
+        </div>
+        <p class="cover-to">Kepada Yth.</p>
+        <p id="guest-name" class="cover-guest">Tamu Undangan</p>
+        <button id="open-invitation-btn" class="btn btn-gold">
+          <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
+        </button>
+        <p class="cover-hint">Ketuk tombol di atas untuk membuka undangan</p>
+      </div>
     </div>
   </div>
 
@@ -50,7 +79,7 @@
   <!-- ===== Desktop Navbar ===== -->
   <nav id="navbar" class="navbar" aria-label="Navigasi utama">
     <div class="nav-inner">
-      <a href="#home" class="nav-brand">Faris <span>&amp;</span> Zain</a>
+      <a href="#home" class="nav-brand"><span class="nav-monogram">F<span>&amp;</span>Z</span></a>
       <ul class="nav-links">
         <li><a href="#home">Beranda</a></li>
         <li><a href="#kisah">Kisah</a></li>
@@ -68,74 +97,102 @@
 
     <!-- ===== Hero ===== -->
     <header id="home" class="hero">
-      <div class="hero-inner" data-parallax="0.12">
-        <p class="hero-kicker">The Wedding of</p>
+      <svg class="botanical hero-bot-left" aria-hidden="true"><use href="#botanical"/></svg>
+      <svg class="botanical hero-bot-right" aria-hidden="true"><use href="#botanical-flip"/></svg>
+      <div class="hero-inner" data-parallax="0.1">
+        <p class="micro-label">The Wedding Of</p>
         <h1 class="hero-names">
-          <span id="hero-groom">Achmad Faris Zubaidi</span>
-          <span class="hero-and">&amp;</span>
-          <span id="hero-bride">Arifah Zain</span>
+          <span class="hero-script" id="hero-groom-script">Faris</span>
+          <span class="hero-and-script">&amp;</span>
+          <span class="hero-script" id="hero-bride-script">Zain</span>
         </h1>
-        <div class="hero-divider"><span></span><i class="fa-solid fa-heart"></i><span></span></div>
-        <p class="hero-date" id="hero-date">—</p>
-        <p class="hero-place" id="hero-place">—</p>
+        <p class="hero-fullnames">
+          <span id="hero-groom">Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.</span>
+          <span class="sep">Â·</span>
+          <span id="hero-bride">Arifah Zain, S.Pd.</span>
+        </p>
+        <div class="hero-divider"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
+        <p class="hero-date-big" id="hero-date-big">31 . 01 . 26</p>
+        <p class="hero-date-full" id="hero-date">Sabtu, 31 Januari 2026</p>
+        <p class="hero-place" id="hero-place">Citeureup, Bogor</p>
+
+        <div id="hero-countdown" class="hero-countdown"></div>
+
         <a href="#kisah" class="hero-scroll" aria-label="Gulir ke bawah">
           <i class="fa-solid fa-chevron-down"></i>
         </a>
       </div>
     </header>
 
-    <!-- ===== Kisah ===== -->
+    <!-- ===== Quote / Ayat (dark burgundy block) ===== -->
+    <section id="quote" class="quote-section dark-section">
+      <div class="quote-inner reveal">
+        <p class="micro-label light">Mereka yang Beriman</p>
+        <p class="quote-arabic" id="quote-arabic" dir="rtl"></p>
+        <p class="quote-ref" id="quote-ref"></p>
+        <div class="quote-frame">
+          <p class="quote-translation" id="quote-translation"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Bride & Groom (arch frames) ===== -->
     <section id="kisah" class="section">
       <div class="section-head reveal">
-        <p class="section-eyebrow">Kisah Kami</p>
-        <h2 class="section-title">Perjalanan Kami</h2>
+        <p class="section-eyebrow">Mempelai</p>
+        <h2 class="section-title">The Bride &amp; Groom</h2>
       </div>
 
-      <div class="couple reveal">
-        <div class="couple-card">
-          <div class="couple-photo-wrap" data-parallax="0.08">
-            <img id="groom-photo" src="src/faris.jpg" alt="Achmad Faris Zubaidi" loading="lazy" />
+      <div class="couple">
+        <div class="couple-card reveal">
+          <div class="arch-frame" data-parallax="0.05">
+            <img id="groom-photo" src="src/couple/faris.jpg" alt="Achmad Faris Zubaidi" loading="lazy" />
           </div>
-          <p class="couple-nickname" id="groom-nick">Zubed</p>
+          <p class="couple-script" id="groom-nick">Zubed</p>
           <p class="couple-name" id="groom-name">Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.</p>
           <p class="couple-role">Mempelai Pria</p>
         </div>
-        <div class="couple-amp">&amp;</div>
-        <div class="couple-card">
-          <div class="couple-photo-wrap" data-parallax="0.08">
-            <img id="bride-photo" src="src/zain.jpg" alt="Arifah Zain" loading="lazy" />
+        <div class="couple-amp" aria-hidden="true">&amp;</div>
+        <div class="couple-card reveal">
+          <div class="arch-frame" data-parallax="0.05">
+            <img id="bride-photo" src="src/couple/zain.jpg" alt="Arifah Zain" loading="lazy" />
           </div>
-          <p class="couple-nickname" id="bride-nick">Zain</p>
+          <p class="couple-script" id="bride-nick">Zain</p>
           <p class="couple-name" id="bride-name">Arifah Zain, S.Pd.</p>
           <p class="couple-role">Mempelai Wanita</p>
         </div>
       </div>
-
-      <div class="story reveal">
-        <p class="story-kicker" id="story-kicker"></p>
-        <div id="story-body"></div>
-      </div>
     </section>
 
-    <!-- ===== Acara ===== -->
+    <!-- ===== Our Story (timeline) ===== -->
+    <section id="story" class="section">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Perjalanan Kami</p>
+        <h2 class="section-title">Our Story</h2>
+        <p class="section-sub" id="story-kicker"></p>
+      </div>
+      <div id="story-milestones" class="timeline"></div>
+    </section>
+
     <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
+
+    <!-- ===== Acara ===== -->
     <section id="acara" class="section">
       <div class="section-head reveal">
         <p class="section-eyebrow">Acara</p>
-        <h2 class="section-title">Detail Acara</h2>
+        <h2 class="section-title">Event Details</h2>
       </div>
 
-      <!-- Status banner dinamis -->
       <div id="event-status" class="event-status reveal"></div>
 
-      <!-- Countdown -->
-      <div id="countdown" class="countdown reveal"></div>
+      <div class="countdown reveal" id="countdown"></div>
 
       <div id="event-cards" class="event-grid"></div>
     </section>
 
-    <!-- ===== Galeri ===== -->
     <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
+
+    <!-- ===== Galeri ===== -->
     <section id="galeri" class="section">
       <div class="section-head reveal">
         <p class="section-eyebrow">Gallery</p>
@@ -154,7 +211,6 @@
     </div>
 
     <!-- ===== Media (Prewedding & Streaming) ===== -->
-    <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
     <section id="media" class="section">
       <div class="section-head reveal">
         <p class="section-eyebrow">Media</p>
@@ -164,7 +220,6 @@
       <div class="media-grid">
         <div class="media-card reveal">
           <div class="media-frame" data-youtube>
-            <!-- iframe YouTube dimuat lazy oleh app.js -->
             <a id="youtube-facade" class="media-facade" href="#" target="_blank" rel="noopener">
               <span class="facade-play"><i class="fa-solid fa-play"></i></span>
               <span>Tonton Video Prewedding</span>
@@ -191,13 +246,14 @@
       </div>
     </section>
 
-    <!-- ===== Amplop Digital ===== -->
     <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
-    <section id="amplop" class="section">
+
+    <!-- ===== Amplop Digital (dark block) ===== -->
+    <section id="amplop" class="section amplop-section dark-section">
       <div class="section-head reveal">
-        <p class="section-eyebrow">Amplop Digital</p>
-        <h2 class="section-title">Kirim Kado Digital</h2>
-        <p class="section-sub">Kehadiran dan doa restu Bapak/Ibu sudah lebih dari cukup. Namun jika berkenan,
+        <p class="section-eyebrow light">Amplop Digital</p>
+        <h2 class="section-title light">Kirim Kado Digital</h2>
+        <p class="section-sub light">Kehadiran dan doa restu Bapak/Ibu sudah lebih dari cukup. Namun jika berkenan,
           anda dapat mengirim tanda kasih melalui amplop digital di bawah ini.</p>
       </div>
 
@@ -207,31 +263,31 @@
 
         <div class="gift-trakteer" id="trakteer-slot"></div>
 
-        <p class="gift-note">Terima kasih atas doa, restu, dan kehadiran Bapak/Ibu/Saudara/i yang menjadi bagian
+        <p class="gift-note light">Terima kasih atas doa, restu, dan kehadiran Bapak/Ibu/Saudara/i yang menjadi bagian
           dari kebahagiaan kami.</p>
       </div>
     </section>
 
     <!-- ===== Lokasi ===== -->
-    <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
     <section id="lokasi" class="section">
       <div class="section-head reveal">
         <p class="section-eyebrow">Lokasi</p>
-        <h2 class="section-title">Lokasi Acara</h2>
+        <h2 class="section-title">Location</h2>
         <p class="section-sub">Datang dan rayakan bersama kami di tempat yang penuh berkah.</p>
       </div>
 
       <div class="map-wrap reveal">
         <iframe id="map-iframe" src="" title="Lokasi acara pernikahan" loading="lazy" allowfullscreen
           referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a id="map-link" class="btn btn-outline" href="#" target="_blank" rel="noopener">
+        <a id="map-link" class="btn btn-gold" href="#" target="_blank" rel="noopener">
           <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
         </a>
       </div>
     </section>
 
-    <!-- ===== RSVP ===== -->
     <div class="section-divider" aria-hidden="true"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
+
+    <!-- ===== RSVP ===== -->
     <section id="rsvp" class="section">
       <div class="section-head reveal">
         <p class="section-eyebrow">RSVP</p>
@@ -264,7 +320,7 @@
               placeholder="Tuliskan ucapan dan doa untuk kami"></textarea>
           </div>
           <div class="rsvp-actions">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-gold">
               <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
             </button>
             <button type="button" id="share-link-btn" class="btn btn-outline">
@@ -285,6 +341,7 @@
 
   <!-- ===== Footer ===== -->
   <footer class="footer">
+    <p class="monogram monogram-footer">F<span>&amp;</span>Z</p>
     <p class="footer-names">Faris <span>&amp;</span> Zain</p>
     <p class="footer-date" id="footer-date"></p>
     <p class="footer-credit">Dibuat dengan <i class="fa-solid fa-heart"></i> oleh
@@ -317,7 +374,7 @@
             <button type="button" id="share-copy" class="btn btn-sm"><i class="fa-solid fa-copy"></i></button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">
+        <button type="submit" class="btn btn-gold btn-block">
           <i class="fa-brands fa-whatsapp"></i> Bagikan via WhatsApp
         </button>
       </form>

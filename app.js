@@ -203,9 +203,25 @@
   // Hero
   $('#hero-groom').textContent = cfg.couple.groom.fullName;
   $('#hero-bride').textContent = cfg.couple.bride.fullName;
+  $('#hero-groom-script').textContent = cfg.couple.groom.nickname || 'Faris';
+  $('#hero-bride-script').textContent = cfg.couple.bride.nickname || 'Zain';
   $('#hero-date').textContent = cfg.weddingDateLabel;
   $('#hero-place').textContent = cfg.weddingDatePlace;
   $('#footer-date').textContent = cfg.weddingDateLabel;
+
+  // Format tanggal editorial: "31 . 01 . 26"
+  const wd = new Date(cfg.weddingDate);
+  if (!isNaN(wd)) {
+    $('#hero-date-big').textContent =
+      `${pad(wd.getDate())} . ${pad(wd.getMonth() + 1)} . ${String(wd.getFullYear()).slice(2)}`;
+  }
+
+  // Quote / ayat
+  if (cfg.quote) {
+    $('#quote-arabic').textContent = cfg.quote.arabic || '';
+    $('#quote-ref').textContent = cfg.quote.reference || '';
+    $('#quote-translation').textContent = cfg.quote.translation || '';
+  }
 
   // Kisah
   $('#groom-photo').src = cfg.couple.groom.photo;
@@ -216,10 +232,20 @@
   $('#bride-photo').alt = cfg.couple.bride.name;
   $('#bride-nick').textContent = cfg.couple.bride.nickname;
   $('#bride-name').textContent = cfg.couple.bride.fullName;
-  $('#story-kicker').textContent = cfg.story.kicker;
-  $('#story-body').innerHTML = cfg.story.paragraphs
-    .map((p) => `<p>${escapeHtml(p)}</p>`)
-    .join('');
+  $('#story-kicker').textContent = cfg.story.kicker || '';
+  const milestonesEl = $('#story-milestones');
+  if (milestonesEl && cfg.story.milestones) {
+    milestonesEl.innerHTML = cfg.story.milestones.map((m, i) => `
+      <div class="timeline-item ${i % 2 ? 'alt' : ''}">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <p class="timeline-date">${escapeHtml(m.date || '')}</p>
+          <p class="timeline-tag">${escapeHtml(m.tag || '')}</p>
+          <h3 class="timeline-title">${escapeHtml(m.title || '')}</h3>
+          <p class="timeline-text">${escapeHtml(m.text || '')}</p>
+        </div>
+      </div>`).join('');
+  }
 
   /* ---------- Event status & countdown ---------- */
 
@@ -243,6 +269,7 @@
   }
 
   const countdownEl = $('#countdown');
+  const heroCountdownEl = $('#hero-countdown');
   const statusEl = $('#event-status');
   let countdownTarget = null;
   let countdownFinished = false;
@@ -265,6 +292,7 @@
       }
       countdownEl.classList.add('is-finished');
       countdownEl.innerHTML = '<p>Acara telah selesai. Terima kasih atas doa dan kehadirannya.</p>';
+      if (heroCountdownEl) heroCountdownEl.innerHTML = '';
       statusEl.textContent = 'Seluruh rangkaian acara telah selesai. Terima kasih atas doa restu anda.';
       statusEl.className = 'event-status is-done reveal is-visible';
       return;
@@ -273,11 +301,13 @@
     const hours = Math.floor((diff / 3600000) % 24);
     const minutes = Math.floor((diff / 60000) % 60);
     const seconds = Math.floor((diff / 1000) % 60);
-    countdownEl.innerHTML = `
+    const cdHtml = `
       <div class="cd-unit"><div class="cd-num">${days}</div><div class="cd-label">Hari</div></div>
       <div class="cd-unit"><div class="cd-num">${pad(hours)}</div><div class="cd-label">Jam</div></div>
       <div class="cd-unit"><div class="cd-num">${pad(minutes)}</div><div class="cd-label">Menit</div></div>
       <div class="cd-unit"><div class="cd-num">${pad(seconds)}</div><div class="cd-label">Detik</div></div>`;
+    countdownEl.innerHTML = cdHtml;
+    if (heroCountdownEl) heroCountdownEl.innerHTML = cdHtml;
   }
 
   // Render kartu acara
@@ -374,9 +404,11 @@
   /* ---------- Galeri & Lightbox ---------- */
 
   const galleryGrid = $('#gallery-grid');
+  // Variasi aspect ratio editorial: tidak semua foto berukuran sama
+  const ratioClass = (i) => (i % 5 === 1 ? 'wide' : i % 4 === 3 ? 'tall' : '');
   cfg.gallery.forEach((src, i) => {
     const item = document.createElement('figure');
-    item.className = 'gallery-item';
+    item.className = `gallery-item ${ratioClass(i)}`.trim();
     item.dataset.index = i;
     item.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(cfg.galleryAltPrefix)} ${i + 1}" loading="lazy" />`;
     galleryGrid.appendChild(item);
@@ -800,6 +832,9 @@
     const arr = navMap.get(id);
     if (Array.isArray(arr)) arr.push(a); else navMap.set(id, [arr, a]);
   });
+  // Section tanpa nav item sendiri mewarisi highlight tetangga terdekat
+  if (navMap.has('kisah')) navMap.set('story', navMap.get('kisah'));
+  if (navMap.has('home')) navMap.set('quote', navMap.get('home'));
 
   function setActiveNav(id) {
     navMap.forEach((targets, key) => {

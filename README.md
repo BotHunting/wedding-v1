@@ -1,7 +1,7 @@
 # 💍 Undangan Pernikahan — Faris & Zain
 
 <div align="center">
-  <img src="src/tumnail.png" alt="Faris & Zain" width="600"/>
+  <img src="src/logo/tumnail.png" alt="Faris & Zain" width="600"/>
   <p><em>Digital wedding invitation — modern, elegant, mobile-first</em></p>
 </div>
 
@@ -27,9 +27,10 @@ wedding-v1/
 ├── app.js              # Interaktivitas (cover, musik, galeri, RSVP, dll)
 ├── config.js           # ★ SEMUA DATA UNDANGAN — edit file ini untuk kustomisasi
 ├── src/
-│   ├── faris.jpg / zain.jpg   # Foto mempelai
-│   ├── img1..img8.jpg         # Foto galeri
-│   ├── lo.png / tumnail.png   # Logo & thumbnail
+│   ├── logo/               # lo.png (favicon) & tumnail.png (sampul)
+│   ├── couple/             # faris.jpg & zain.jpg (foto mempelai)
+│   ├── gallery/            # img1..img8.jpg (galeri kenangan)
+│   ├── prewedding/         # Foto PP pria & wanita (opsional, atur di config.js)
 │   └── audio/wedding-bgm.mp3  # Musik latar (opsional, ada fallback CDN)
 └── README.md / LICENSE.md
 ```

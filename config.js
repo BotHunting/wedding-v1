@@ -12,7 +12,7 @@ window.WEDDING = {
       name: 'Achmad Faris Zubaidi',
       fullName: 'Achmad Faris Zubaidi, A.Ma.PKB., S.Kom.',
       nickname: 'Zubed',
-      photo: 'src/faris.jpg',
+      photo: 'src/couple/faris.jpg',
       parents: '',
       instagram: '',
     },
@@ -20,7 +20,7 @@ window.WEDDING = {
       name: 'Arifah Zain',
       fullName: 'Arifah Zain, S.Pd.',
       nickname: 'Zain',
-      photo: 'src/zain.jpg',
+      photo: 'src/couple/zain.jpg',
       parents: '',
       instagram: '',
     },
@@ -134,25 +134,54 @@ window.WEDDING = {
 
   // Galeri
   gallery: [
-    'src/img1.jpg',
-    'src/img2.jpg',
-    'src/img3.jpg',
-    'src/img4.jpg',
-    'src/img5.jpg',
-    'src/img6.jpg',
-    'src/img7.jpg',
-    'src/img8.jpg',
+    'src/gallery/img1.jpg',
+    'src/gallery/img2.jpg',
+    'src/gallery/img3.jpg',
+    'src/gallery/img4.jpg',
+    'src/gallery/img5.jpg',
+    'src/gallery/img6.jpg',
+    'src/gallery/img7.jpg',
+    'src/gallery/img8.jpg',
   ],
+
+  // Foto prewedding pria & wanita — isi path di sini bila ingin
+  // ditampilkan sebagai galeri tambahan atau section khusus.
+  prewedding: {
+    groom: [],   // contoh: ['src/prewedding/pp-pria-1.jpg', 'src/prewedding/pp-pria-2.jpg']
+    bride: [],   // contoh: ['src/prewedding/pp-wanita-1.jpg', 'src/prewedding/pp-wanita-2.jpg']
+  },
 
   galleryAltPrefix: 'Kenangan Faris & Zain',
 
-  // Cerita singkat
+  // Kutipan / ayat — blok warna kontras
+  quote: {
+    arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+    reference: 'QS. Ar-Rum : 21',
+    translation: 'Dan di antara tanda-tanda kebesaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+  },
+
+  // Cerita singkat — timeline 3 milestone
   story: {
-    kicker: '27 Desember 2025 — Sebuah Plot Twist Terbaik.',
-    paragraphs: [
-      'Siapa sangka, di balik doa-doa yang terucap di sudut pondok, sebuah takdir besar sedang dirancang. Tanpa persiapan dekorasi mewah, tanpa sesi foto prewedding, kami melangkah dengan penuh keyakinan atas restu sang Guru.',
-      'Nama itu baru benar-benar terucap di lisan saat akad tiba. Kami dipertemukan sebagai dua orang asing yang langsung mengikat janji suci. Dari ketidaktahuan, menjadi sebuah pengabdian.',
-      'Perkenalan sesungguhnya justru dimulai setelah kata "Sah" berkumandang. Langkah pertama kami bukan menuju pelaminan pesta, melainkan menuju KUA untuk mencatatkan cinta di mata negara. Sebuah awal yang sederhana, namun penuh makna.',
+    kicker: 'Kisah yang Menghangatkan Hati',
+    milestones: [
+      {
+        date: '27 Des 2025',
+        tag: 'Pertemuan Pertama',
+        title: 'Sebuah Takdir di Sudut Pondok',
+        text: 'Tanpa persiapan mewah, kami dipertemukan dan langsung mengikat janji suci di hadapan keluarga. Kata "Sah" menjadi awal dari sebuah pengabdian.',
+      },
+      {
+        date: 'Jan 2026',
+        tag: 'Plot Twist Terbaik',
+        title: 'Nama yang Terucap di Lisan',
+        text: 'Perkenalan sesungguhnya baru dimulai setelah akad. Langkah pertama kami bukan ke pelaminan pesta, melainkan ke KUA — mencatatkan cinta di mata negara.',
+      },
+      {
+        date: '31 Jan 2026',
+        tag: 'Bab Terbaru',
+        title: 'Pencatatan KUA & Walimatul Ursy',
+        text: 'Dengan penuh syukur, kami mengundang anda untuk menjadi saksi hari bahagia yang akan menjadi cerita terbaik dalam hidup kami.',
+      },
     ],
   },
 };

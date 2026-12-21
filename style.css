@@ -1806,3 +1806,448 @@ main, .footer { position: relative; z-index: 1; }
 
 /* Ensure section headings stay crisp over new washes */
 .section-title, .section-eyebrow { position: relative; z-index: 1; }
+
+/* ============================================================
+   ART DIRECTION - Burgundy Vintage / Romantic Editorial
+   ============================================================ */
+
+:root {
+  --parchment: #f7f2ec;
+  --burgundy: #4a1c24;
+  --burgundy-deep: #3a141b;
+  --burgundy-soft: #5c222b;
+  --champagne: #c6a769;
+  --champagne-soft: #e6d3a8;
+  --cream: #f3e5ab;
+  --sand: #eae0d5;
+}
+
+/* Parchment paper background + vignette */
+body {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 252, 246, 0.9), transparent 55%),
+    radial-gradient(140% 120% at 50% 110%, rgba(74, 28, 36, 0.10), transparent 55%),
+    radial-gradient(90% 60% at 100% 20%, rgba(198, 167, 105, 0.12), transparent 60%),
+    var(--parchment);
+  background-attachment: fixed;
+}
+
+/* ---------- Micro label ---------- */
+.micro-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.micro-label.light { color: var(--champagne-soft); }
+
+/* ---------- Monogram ---------- */
+.monogram {
+  font-family: 'Pinyon Script', cursive;
+  color: var(--espresso);
+  line-height: 1;
+}
+.monogram span { color: var(--gold); font-size: 0.55em; margin: 0 0.08em; }
+.monogram-cover { font-size: clamp(4.2rem, 14vw, 6.5rem); margin: 0.4rem 0 1rem; }
+.monogram-footer { font-size: 3.4rem; color: var(--burgundy); margin-bottom: 0.4rem; }
+.monogram-footer span { color: var(--champagne); }
+.nav-monogram {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 1.9rem;
+  color: var(--espresso);
+}
+.nav-monogram span { color: var(--gold); font-size: 0.6em; }
+
+/* ---------- Cover ---------- */
+.cover {
+  background:
+    radial-gradient(120% 100% at 50% 0%, #fbf8f2 0%, var(--parchment) 60%, #efe7dc 100%);
+}
+.cover-frame {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+}
+.cover-inner {
+  border: 1px solid rgba(198, 167, 105, 0.45);
+  outline: 1px solid rgba(198, 167, 105, 0.25);
+  outline-offset: 6px;
+  padding: clamp(1.8rem, 6vw, 3rem) clamp(1.2rem, 5vw, 2.6rem);
+  background: rgba(255, 253, 249, 0.55);
+  backdrop-filter: blur(6px);
+}
+.cover-arch {
+  width: 168px;
+  height: 190px;
+  margin: 0 auto 1.4rem;
+  border-radius: 999px 999px 14px 14px;
+  border: 1px solid var(--champagne);
+  outline: 1px solid rgba(198, 167, 105, 0.4);
+  outline-offset: 5px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+}
+.cover-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px 999px 10px 10px;
+}
+.cover-guest {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.7rem, 6.5vw, 2.2rem);
+  color: var(--burgundy);
+  margin-bottom: 1.8rem;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--champagne) 0%, #a5814b 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px rgba(165, 129, 75, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #d4b67e 0%, var(--champagne) 100%);
+  box-shadow: 0 14px 34px rgba(165, 129, 75, 0.45);
+}
+
+/* Botanical ornaments */
+.botanical {
+  position: absolute;
+  color: var(--champagne);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.cover-bot-tl { top: -30px; left: -46px; width: 150px; height: 150px; opacity: 0.35; }
+.cover-bot-br { bottom: -34px; right: -50px; width: 160px; height: 160px; opacity: 0.35; transform: scaleX(-1); }
+.hero-bot-left { top: 8%; left: -40px; width: 190px; height: 190px; opacity: 0.16; }
+.hero-bot-right { bottom: 6%; right: -50px; width: 210px; height: 210px; opacity: 0.14; }
+@media (max-width: 640px) {
+  .hero-bot-left, .hero-bot-right { display: none; }
+  .cover-bot-tl { left: -70px; top: -20px; }
+  .cover-bot-br { right: -80px; bottom: -30px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 7rem 1.5rem 6rem; }
+.hero-inner { position: relative; }
+.hero-names { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.hero-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(4rem, 14vw, 7.5rem);
+  line-height: 0.95;
+  color: var(--burgundy);
+}
+.hero-and-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  color: var(--champagne);
+}
+.hero-fullnames {
+  margin-top: 1.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--espresso-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.hero-fullnames .sep { color: var(--champagne); }
+.hero-date-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--espresso);
+  margin-top: 1.4rem;
+}
+.hero-date-full {
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+  margin-top: 0.5rem;
+}
+.hero-place {
+  font-size: 0.75rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.5rem;
+}
+.hero-countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin-top: 2.6rem;
+}
+.hero-countdown .cd-unit {
+  min-width: 74px;
+  padding: 1rem 0.8rem;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(198, 167, 105, 0.5);
+  border-bottom: 1px solid rgba(198, 167, 105, 0.5);
+  box-shadow: none;
+}
+.hero-countdown .cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  font-weight: 600;
+  color: var(--burgundy);
+}
+.hero-countdown .cd-label {
+  color: var(--espresso-soft);
+  letter-spacing: 0.26em;
+}
+.hero-scroll { bottom: -4rem; color: var(--champagne); }
+
+/* ---------- Dark sections ---------- */
+.dark-section {
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(198, 167, 105, 0.12), transparent 60%),
+    linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+  color: var(--sand);
+}
+.dark-section .section-title { color: var(--cream); }
+.dark-section .section-title::after {
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+.section-sub.light, .gift-note.light { color: rgba(234, 224, 213, 0.75); }
+
+/* Quote section */
+.quote-section {
+  padding: clamp(4.5rem, 12vw, 8rem) 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.quote-inner { max-width: 720px; margin: 0 auto; }
+.quote-arabic {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.9;
+  color: var(--cream);
+  margin: 1.6rem 0 0.6rem;
+}
+.quote-ref {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--champagne-soft);
+  margin-bottom: 2rem;
+}
+.quote-frame {
+  border: 1px solid rgba(198, 167, 105, 0.55);
+  outline: 1px solid rgba(198, 167, 105, 0.25);
+  outline-offset: 6px;
+  padding: 2rem 1.6rem;
+  max-width: 620px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.04);
+}
+.quote-translation {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--sand);
+}
+
+/* Amplop dark section: full bleed */
+.amplop-section {
+  max-width: none;
+  padding-left: max(1.5rem, calc((100vw - 1080px) / 2));
+  padding-right: max(1.5rem, calc((100vw - 1080px) / 2));
+}
+.amplop-section .gift-wrap { max-width: 720px; margin: 0 auto; }
+.dark-section .gift-tab {
+  border-color: rgba(234, 224, 213, 0.3);
+  color: var(--sand);
+}
+.dark-section .gift-tab.is-active {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--burgundy);
+}
+.dark-section .gift-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(198, 167, 105, 0.3);
+  backdrop-filter: blur(14px);
+  color: var(--sand);
+}
+.dark-section .gift-alt a {
+  border-color: rgba(234, 224, 213, 0.3);
+  color: var(--sand);
+}
+.dark-section .gift-alt a:hover { border-color: var(--cream); background: rgba(255,255,255,0.08); }
+
+/* ---------- Bride & Groom arch frames ---------- */
+.couple { gap: clamp(1.5rem, 5vw, 3.5rem); }
+.couple-card { max-width: 320px; }
+.arch-frame {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 1.4rem;
+  border-radius: 999px 999px 18px 18px;
+  border: 1px solid rgba(198, 167, 105, 0.65);
+  outline: 1px solid rgba(198, 167, 105, 0.3);
+  outline-offset: 6px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 20px 50px rgba(74, 28, 36, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+.arch-frame::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(198, 167, 105, 0.35);
+  border-radius: 999px 999px 12px 12px;
+  pointer-events: none;
+}
+.arch-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 12px 12px;
+  display: block;
+}
+.couple-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 2.6rem;
+  color: var(--burgundy);
+  line-height: 1.1;
+}
+.couple-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
+  margin-top: 0.3rem;
+}
+.couple-role {
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.35rem;
+}
+.couple-amp {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 3.6rem;
+  color: var(--champagne);
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--champagne) 12%, var(--champagne) 88%, transparent);
+  transform: translateX(-0.5px);
+}
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 0 2.4rem 3rem 0;
+  text-align: right;
+}
+.timeline-item.alt {
+  margin-left: 50%;
+  padding: 0 0 3rem 2.4rem;
+  text-align: left;
+}
+.timeline-dot {
+  position: absolute;
+  top: 6px;
+  right: -7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--parchment);
+  border: 2px solid var(--champagne);
+  box-shadow: 0 0 0 4px rgba(198, 167, 105, 0.15);
+}
+.timeline-item.alt .timeline-dot { right: auto; left: -7px; }
+.timeline-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  letter-spacing: 0.04em;
+}
+.timeline-tag {
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0.3rem 0 0.5rem;
+}
+.timeline-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--espresso);
+  margin-bottom: 0.5rem;
+}
+.timeline-text {
+  font-size: 0.9rem;
+  color: var(--espresso-soft);
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .timeline::before { left: 10px; }
+  .timeline-item, .timeline-item.alt {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 2.4rem 2.6rem;
+    text-align: left;
+  }
+  .timeline-dot { right: auto; left: 3px; top: 8px; }
+}
+
+/* ---------- Gallery editorial ratios ---------- */
+.gallery-grid { column-gap: 1.1rem; }
+.gallery-item.wide img { aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery-item.tall img { aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery-item img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* ---------- Event cards: editorial arch image top ---------- */
+.event-card { border-radius: 22px; }
+.event-img {
+  height: 240px;
+  border-radius: 0;
+}
+.event-card .event-body { padding: 1.7rem 1.7rem 1.5rem; }
+.event-title { font-family: 'Cormorant Garamond', serif; }
+
+/* Countdown block inside Acara: serif editorial */
+#countdown .cd-unit {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 167, 105, 0.4);
+}
+#countdown .cd-num { color: var(--burgundy); }
+#countdown .cd-label { color: var(--gold); }
+
+/* Footer monogram spacing */
+.footer { padding-top: 4rem; }
+
+/* ---------- Dark section label polish ---------- */
+.dark-section .section-eyebrow { color: var(--champagne-soft); }
+.dark-section .section-title.light { color: var(--cream); }

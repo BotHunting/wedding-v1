@@ -803,4 +803,26 @@
   } else {
     $$('.reveal').forEach((el) => el.classList.add('is-visible'));
   }
+  /* ---------- Scroll progress + parallax ---------- */
+
+  const progressBar = $('#scroll-progress');
+  let scrollTicking = false;
+
+  function onScrollFrame() {
+    scrollTicking = false;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
+  onScrollFrame();
+
 })();

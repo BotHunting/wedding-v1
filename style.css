@@ -1483,6 +1483,21 @@ body::before {
 
 main, .footer { position: relative; z-index: 1; }
 
+
+/* Scroll progress bar - champagne gold */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 500;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--rose));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+
 /* Parallax safety: disable heavy effects for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; }

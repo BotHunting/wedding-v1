@@ -1483,6 +1483,13 @@ body::before {
 
 main, .footer { position: relative; z-index: 1; }
 
+/* Ambient particles layer */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
 
 /* Scroll progress bar - champagne gold */
 #scroll-progress {

@@ -803,6 +803,73 @@
   } else {
     $$('.reveal').forEach((el) => el.classList.add('is-visible'));
   }
+
+  /* ---------- Ambient particles (golden dust) ---------- */
+
+  const canvas = $('#particles');
+  const ctx = canvas && typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
+
+  function initParticles() {
+    if (!canvas || !ctx || reduceMotion) {
+      if (canvas) canvas.style.display = 'none';
+      return;
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0;
+    let h = 0;
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const count = Math.min(42, Math.floor(window.innerWidth / 32));
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.1 + 0.6,
+      vy: -(Math.random() * 0.22 + 0.07),
+      phase: Math.random() * Math.PI * 2,
+      alpha: Math.random() * 0.45 + 0.12,
+    }));
+
+    let rafId = null;
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        p.y += p.vy;
+        p.x += Math.sin(p.phase += 0.008) * 0.12;
+        if (p.y < -12) {
+          p.y = h + 10;
+          p.x = Math.random() * w;
+        }
+        const twinkle = 0.55 + 0.45 * Math.sin(p.phase * 1.7);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(217,195,154,${(p.alpha * twinkle).toFixed(3)})`;
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    resize();
+    tick();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!rafId) {
+        tick();
+      }
+    });
+  }
+
   /* ---------- Scroll progress + parallax ---------- */
 
   const progressBar = $('#scroll-progress');
@@ -832,4 +899,5 @@
   }, { passive: true });
   onScrollFrame();
 
+  initParticles();
 })();

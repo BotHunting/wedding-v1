@@ -27,7 +27,7 @@ wedding-v1/
 ├── app.js              # Interaktivitas (cover, musik, galeri, RSVP, dll)
 ├── config.js           # ★ SEMUA DATA UNDANGAN — edit file ini untuk kustomisasi
 ├── src/
-│   ├── logo/               # lo.png (favicon) & tumnail.png (sampul)
+│   ├── logo/               # logo.png (favicon & sampul) & tumnail.png
 │   ├── couple/             # faris.jpg & zain.jpg (foto mempelai)
 │   ├── gallery/            # img1..img8.jpg (galeri kenangan)
 │   ├── prewedding/         # Foto PP pria & wanita (opsional, atur di config.js)

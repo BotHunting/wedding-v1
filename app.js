@@ -168,6 +168,7 @@
     if (!musicStarted) {
       audio.src = cfg.music.src;
       audio.volume = 0;
+      audio.load();
       musicStarted = true;
     }
     const playPromise = audio.play();
@@ -181,6 +182,17 @@
       fadeInAudio();
     }
   }
+
+  // Retry otomatis: bila play() awal diblokir/timeout, interaksi
+  // pengguna berikutnya tetap memulai musik setelah cover terbuka.
+  document.addEventListener('pointerdown', () => {
+    if (cover.classList.contains('is-hidden') && musicStarted && audio.paused) {
+      const p = audio.play();
+      if (p && p.then) {
+        p.then(() => { setMusicUI(true); fadeInAudio(); }).catch(() => {});
+      }
+    }
+  }, { passive: true });
 
   musicBtn.addEventListener('click', () => {
     if (audio.paused) {

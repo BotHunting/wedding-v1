@@ -3005,3 +3005,22 @@ html { scroll-padding-top: 88px; }
   width: 100%;
 }
 .event-card { overflow: hidden; }
+
+/* ---------- Cover refresh: logo + script names ---------- */
+.cover-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 1.1rem;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(74, 28, 36, 0.2));
+}
+.cover-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(3.4rem, 12vw, 5.6rem);
+  line-height: 1;
+  color: var(--burgundy);
+  margin: 0.4rem 0 0.4rem;
+}
+.cover-script span { color: var(--champagne); font-size: 0.7em; }
+.cover-inner .cover-arch { margin-top: 1.2rem; }

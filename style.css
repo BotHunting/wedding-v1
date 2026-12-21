@@ -1700,3 +1700,109 @@ main, .footer { position: relative; z-index: 1; }
   #particles { display: none !important; }
   #scroll-progress { display: none; }
 }
+
+/* ============================================================
+   POLISH - section depth, status contrast, media cards
+   ============================================================ */
+
+/* Soft gradient wash per section for depth */
+#kisah {
+  background: radial-gradient(70% 45% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+#acara {
+  background: radial-gradient(75% 50% at 50% 0%, rgba(217, 195, 154, 0.12), transparent 70%);
+}
+#galeri {
+  background: radial-gradient(70% 45% at 50% 100%, rgba(192, 138, 138, 0.08), transparent 70%);
+}
+#media {
+  background: radial-gradient(75% 50% at 50% 0%, rgba(255, 255, 255, 0.5), transparent 70%);
+}
+#amplop {
+  background: radial-gradient(70% 45% at 50% 0%, rgba(138, 155, 126, 0.09), transparent 70%);
+}
+#lokasi {
+  background: radial-gradient(75% 50% at 50% 0%, rgba(217, 195, 154, 0.1), transparent 70%);
+}
+#rsvp {
+  background: radial-gradient(70% 45% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+
+/* Stronger event status banner contrast */
+.event-status {
+  border-left: 3px solid var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.event-status.is-live {
+  background: rgba(138, 155, 126, 0.24);
+  border-color: #6d7d5f;
+  border-left-color: #6d7d5f;
+  color: #3f4d33;
+}
+.event-status.is-done {
+  background: rgba(192, 138, 138, 0.22);
+  border-color: #a96f6f;
+  border-left-color: #a96f6f;
+  color: #7c4a4a;
+}
+
+/* Media preview cards */
+.media-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.media-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 45px rgba(44, 40, 37, 0.14);
+}
+
+.media-facade {
+  background-color: #1a1714;
+}
+.media-facade.has-thumb,
+.media-facade[style*="background-image"] {
+  background-color: transparent;
+}
+
+.facade-play {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #c0392b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  padding-left: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.media-facade:hover .facade-play {
+  transform: scale(1.08);
+  background: #fff;
+}
+
+.facade-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* TikTok frame: phone-like preview */
+.media-tiktok {
+  background: linear-gradient(160deg, #25f4ee 0%, #fe2c55 100%);
+  padding: 10px;
+}
+.media-tiktok .tiktok-embed {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Ensure section headings stay crisp over new washes */
+.section-title, .section-eyebrow { position: relative; z-index: 1; }

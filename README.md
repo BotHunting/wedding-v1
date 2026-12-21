@@ -1,77 +1,63 @@
-# 💑 Wedding Website for Pria and Wanita
+# 💍 Undangan Pernikahan — Faris & Zain
 
 <div align="center">
-  <img src="src/tumnail.png" alt="Pria and Wanita" width="600"/>
-  <p><em>A beautiful wedding website celebrating the union of Pria and Wanita</em></p>
+  <img src="src/tumnail.png" alt="Faris & Zain" width="600"/>
+  <p><em>Digital wedding invitation — modern, elegant, mobile-first</em></p>
 </div>
 
-## ✨ Overview
+## ✨ Fitur
 
-Website ini dibuat untuk merayakan pernikahan Pria dan Wanita. Menyediakan informasi tentang pasangan, detail acara, galeri foto, serta formulir kontak untuk tamu.
-
-## 🎯 Fitur
-
-- **📱 Desain Responsif** – Tampil baik di semua perangkat
-- **🏠 Beranda** – Perkenalan pasangan dan informasi utama
-- **📅 Acara** – Detail waktu & lokasi pernikahan
-- **📸 Galeri** – Galeri foto kenangan
-- **📞 Kontak** – Formulir untuk tamu
+- **🎨 Desain Modern Luxury** — palet warm ivory/espresso/champagne gold, glassmorphism, grain texture, golden-dust particles, scroll progress bar, dan animasi reveal (blur-in) yang menghormati `prefers-reduced-motion`.
+- **📱 Responsif Penuh** — sticky navbar di desktop, floating bottom navigation di mobile. Tanpa mode "Versi PC".
+- **✉️ Sampul Undangan Dinamis** — sapa tamu personal via `?to=Nama+Tamu`, musik latar fade-in yang aman dari autoplay-block.
+- **📅 Acara & Countdown** — status dinamis (*Akan Datang / Sedang Berlangsung / Telah Selesai*), countdown real-time, simpan ke Google Kalender atau download `.ics`.
+- **🖼️ Galeri Lightbox** — grid masonry + preview fullscreen (panah, keyboard, swipe).
+- **💌 Amplop Digital** — kartu rekening bergaya kartu kredit dengan tombol salin + toast, dukungan multi-rekening & dompet digital (Trakteer/QRIS).
+- **📍 Lokasi** — embed Google Maps lazy-load + tombol arah.
+- **🎥 Prewedding & Live Streaming** — facade YouTube (lazy) & embed TikTok `@bot.hunting`.
+- **💬 RSVP & Buku Ucapan** — validasi form, kirim konfirmasi via WhatsApp, guestbook tersimpan lokal.
+- **🔗 Link Undangan** — generator link personal `?to=` + bagikan via WhatsApp dalam 1 klik.
 
 ## 🗂️ Struktur Project
 
 ```
 wedding-v1/
-├── .gitattributes
-├── index.html
-├── LICENSE.md
-├── README.md
-├── requirements.txt
-├── script.js
-├── start.sh
-└── style.css
+├── index.html          # Markup utama (semua section)
+├── style.css           # Seluruh styling & animasi
+├── app.js              # Interaktivitas (cover, musik, galeri, RSVP, dll)
+├── config.js           # ★ SEMUA DATA UNDANGAN — edit file ini untuk kustomisasi
+├── src/
+│   ├── faris.jpg / zain.jpg   # Foto mempelai
+│   ├── img1..img8.jpg         # Foto galeri
+│   ├── lo.png / tumnail.png   # Logo & thumbnail
+│   └── audio/wedding-bgm.mp3  # Musik latar (opsional, ada fallback CDN)
+└── README.md / LICENSE.md
 ```
 
-## 🚀 Cara Cepat Menggunakan
+## ⚙️ Kustomisasi
 
-1. **Clone repository**
-   ```bash
-   git clone https://github.com/BotHunting/wedding-v1.git
-   cd wedding-v1
-   ```
+Semua konten terpusat di **`config.js`** — nama mempelai, tanggal, acara, rekening, media sosial, galeri, dan musik. Cukup edit file itu tanpa menyentuh file lain.
 
-2. **Buka di browser**
-   - Klik dua kali `index.html` atau buka dengan browser favorit Anda
+Catatan:
+- `media.youtube.videoId` masih placeholder `VIDEO_ID` — ganti dengan ID video YouTube asli.
+- `music.src` mengarah ke `src/audio/wedding-bgm.mp3`; jika file belum ada, otomatis fallback ke URL CDN di `music.fallbackSrc`.
+- `rsvp.whatsappNumber` untuk tujuan konfirmasi RSVP.
 
-3. **Kustomisasi konten**
-   - Edit `index.html` sesuai kebutuhan
-   - Ubah gaya di `style.css`
-   - Tambahkan fungsi di `script.js`
+## 🚀 Deploy
 
-## 🛠️ Teknologi yang Digunakan
+Proyek ini adalah situs statis murni (HTML/CSS/JS tanpa build step) — langsung kompatibel dengan **Vercel**, GitHub Pages, Netlify, atau hosting statis lainnya.
 
-- HTML5
-- CSS3
-- JavaScript
+```bash
+# Preview lokal
+npx serve .
+# atau
+python -m http.server 3000
+```
 
-## 🤝 Kontribusi
+## 🛠️ Teknologi
 
-Kontribusi sangat terbuka! Silakan:
-
-1. Fork repository ini
-2. Buat branch fitur (`git checkout -b fitur/NamaFitur`)
-3. Commit perubahan (`git commit -m 'Tambah fitur NamaFitur'`)
-4. Push ke branch (`git push origin fitur/NamaFitur`)
-5. Buka Pull Request
+HTML5 · CSS3 · Vanilla JavaScript · Font Awesome · Google Fonts (Cormorant Garamond & Plus Jakarta Sans)
 
 ## 📄 Lisensi
 
-Proyek ini berlisensi MIT – lihat file [LICENSE.md](LICENSE.md) untuk detailnya.
-
-## 📬 Kontak
-
-Untuk pertanyaan atau saran, silakan hubungi melalui form kontak di website.
-
----
-<div align="center">
-  Dibuat dengan ❤️ untuk hari spesial Pria & Wanita
-</div>
+MIT — lihat [LICENSE.md](LICENSE.md).

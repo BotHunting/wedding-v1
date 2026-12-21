@@ -314,10 +314,6 @@
             <i class="fa-solid fa-map-location-dot"></i> Google Maps
           </a>
         </div>
-        <div class="event-map">
-          <iframe src="${escapeHtml(ev.mapsEmbed)}" title="Peta ${escapeHtml(ev.venue)}" loading="lazy"
-            allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
       </div>`;
     eventGrid.appendChild(card);
   });
@@ -448,6 +444,12 @@
     : cfg.media.youtube.channelUrl;
 
   if (ytVideoId !== 'VIDEO_ID') {
+    // Thumbnail preview YouTube sebagai latar facade
+    ytFacade.style.backgroundImage =
+      'linear-gradient(rgba(15,15,15,0.45), rgba(15,15,15,0.55)), ' +
+      `url(https://i.ytimg.com/vi/${ytVideoId}/hqdefault.jpg)`;
+    ytFacade.style.backgroundSize = 'cover';
+    ytFacade.style.backgroundPosition = 'center';
     ytFacade.addEventListener('click', (e) => {
       e.preventDefault();
       const iframe = document.createElement('iframe');

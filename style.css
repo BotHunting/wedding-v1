@@ -1571,6 +1571,14 @@ main, .footer { position: relative; z-index: 1; }
 .hero-inner { will-change: transform; }
 .couple-photo-wrap { will-change: transform; }
 
+/* Gallery hover: zoom + soft glow */
+.gallery-item { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease; }
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 45px rgba(176, 141, 87, 0.28);
+}
+.gallery-item::after { transition: background 0.35s ease; }
+
 /* Parallax safety: disable heavy effects for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; }

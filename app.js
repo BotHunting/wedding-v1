@@ -561,6 +561,19 @@
     panel.dataset.panel = gift.id;
 
     if (gift.type === 'bank') {
+      const qrisHtml = cfg.qris ? `
+        <div class="qris-box">
+          <img src="${escapeHtml(cfg.qris.image)}" alt="${escapeHtml(cfg.qris.alt)}" loading="lazy"
+            onerror="this.closest('.qris-box').style.display='none'" />
+        </div>
+        <div class="gift-alt qris-actions">
+          <a class="qris-btn" href="${escapeHtml(cfg.qris.image)}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-expand"></i> Perbesar QRIS
+          </a>
+          <a class="qris-btn" href="${escapeHtml(cfg.qris.image)}" download="${escapeHtml(cfg.qris.downloadName)}">
+            <i class="fa-solid fa-download"></i> Unduh QRIS
+          </a>
+        </div>` : '';
       panel.innerHTML = `
         <div class="bank-card">
           <div class="bc-brand"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(gift.label)}</div>
@@ -572,11 +585,7 @@
             </button>
           </div>
         </div>
-        <div class="gift-alt">
-          <a href="https://trakteer.id/hunty" target="_blank" rel="noopener">
-            <i class="fa-solid fa-qrcode"></i> QRIS / Dompet Digital
-          </a>
-        </div>`;
+        ${qrisHtml}`;
     } else {
       panel.innerHTML = `
         <div class="bank-card">

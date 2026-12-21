@@ -84,9 +84,16 @@ window.WEDDING = {
     // },
   ],
 
-  // Trakteer (dompet digital) — tombol overlay bawaan.
+  // QRIS / Dompet Digital — gambar QRIS statis.
+  qris: {
+    image: 'src/qris.png',
+    alt: 'QRIS Amplop Digital Faris & Zain',
+    downloadName: 'QRIS-Faris-Zain.png',
+  },
+
+  // Trakteer (dompet digital) — nonaktif, diganti QRIS statis.
   trakteer: {
-    enabled: true,
+    enabled: false,
     overlayScript: 'https://edge-cdn.trakteer.id/js/trbtn-overlay.min.js?v=14-05-2025',
     initFn: "trbtnOverlay.init('Dompet Digital', '#2196F3', 'https://trakteer.id/hunty/tip/embed/modal', 'https://trakteer.id/images/mix/coffee.png', '40', 'inline')",
     link: 'https://trakteer.id/hunty/tip/embed/modal',

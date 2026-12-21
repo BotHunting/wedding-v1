@@ -3024,3 +3024,46 @@ html { scroll-padding-top: 88px; }
 }
 .cover-script span { color: var(--champagne); font-size: 0.7em; }
 .cover-inner .cover-arch { margin-top: 1.2rem; }
+
+/* ---------- QRIS card ---------- */
+.qris-box {
+  max-width: 280px;
+  margin: 1.6rem auto 0;
+  padding: 12px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.qris-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.qris-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+.qris-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(198, 167, 105, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+.qris-btn:hover {
+  background: var(--cream);
+  color: var(--burgundy);
+  border-color: var(--cream);
+}

@@ -1579,6 +1579,31 @@ main, .footer { position: relative; z-index: 1; }
 }
 .gallery-item::after { transition: background 0.35s ease; }
 
+/* Shimmer sweep on primary buttons */
+.btn-primary,
+.btn-copy,
+#open-invitation-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before,
+.btn-copy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before,
+.btn-copy:hover::before { left: 130%; }
+
 /* Parallax safety: disable heavy effects for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; }

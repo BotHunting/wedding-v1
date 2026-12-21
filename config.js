@@ -6,7 +6,7 @@
  * ============================================================
  */
 
-const WEDDING = {
+window.WEDDING = {
   couple: {
     groom: {
       name: 'Achmad Faris Zubaidi',

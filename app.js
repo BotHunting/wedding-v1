@@ -7,10 +7,27 @@
 (function () {
   'use strict';
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cfg = window.WEDDING;
+
+  // Guard: jika config gagal dimuat, minimal cover tetap bisa ditutup
+  // agar halaman tidak macet.
+  if (!cfg) {
+    const fallbackBtn = document.getElementById('open-invitation-btn');
+    const fallbackCover = document.getElementById('cover');
+    if (fallbackBtn && fallbackCover) {
+      fallbackBtn.addEventListener('click', () => {
+        fallbackCover.classList.add('is-hidden');
+        document.body.style.overflow = '';
+      });
+    } else {
+      document.body.style.overflow = '';
+    }
+    return;
+  }
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Helpers ---------- */
 
@@ -127,7 +144,12 @@
       audio.volume = cfg.music.volume;
       musicStarted = true;
     }
-    audio.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+    } else {
+      setMusicUI(true);
+    }
   }
 
   musicBtn.addEventListener('click', () => {
@@ -527,6 +549,12 @@
     const s = document.createElement('script');
     s.src = cfg.trakteer.overlayScript;
     s.async = true;
+    const showFallback = () => {
+      const slot = $('#trakteer-slot');
+      if (slot && !slot.innerHTML) {
+        slot.innerHTML = `<a href="${cfg.trakteer.link}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.7rem;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;color:var(--espresso);">Dompet Digital — Trakteer</a>`;
+      }
+    };
     s.onload = () => {
       try {
         // eslint-disable-next-line no-undef
@@ -537,12 +565,10 @@
         // eslint-disable-next-line no-undef
         trbtnOverlay.draw(trbtnId);
       } catch (err) {
-        const slot = $('#trakteer-slot');
-        if (slot) {
-          slot.innerHTML = `<a class="gift-alt-link" href="${cfg.trakteer.link}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.7rem;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;color:var(--espresso);">Dompet Digital — Trakteer</a>`;
-        }
+        showFallback();
       }
     };
+    s.onerror = showFallback;
     document.body.appendChild(s);
   }
 

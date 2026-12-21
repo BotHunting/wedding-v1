@@ -2755,3 +2755,37 @@ body {
 
 /* Event card image: soften */
 .event-img { height: 200px; }
+
+/* ============================================================
+   SCROLL FIX - stable anchors, iOS-safe fixed background
+   ============================================================ */
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  scroll-padding-bottom: calc(var(--bn-h) + 16px);
+  scrollbar-gutter: stable;
+}
+
+/* Fixed gradient scene replaces background-attachment:fixed
+   (which causes scroll jank on iOS Safari) */
+body {
+  background: var(--parchment);
+}
+
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 252, 246, 0.9), transparent 55%),
+    radial-gradient(140% 120% at 50% 110%, rgba(74, 28, 36, 0.10), transparent 55%),
+    radial-gradient(90% 60% at 100% 20%, rgba(198, 167, 105, 0.12), transparent 60%),
+    var(--parchment);
+}
+
+/* Section anchors get breathing room under fixed chrome */
+.section, .hero, .quote-section { scroll-margin-top: calc(var(--nav-h) + 8px); }
+@media (max-width: 1023px) {
+  .section, .hero, .quote-section { scroll-margin-top: 12px; }
+}

@@ -197,6 +197,11 @@
     startMusic();
   });
   document.body.style.overflow = 'hidden';
+  // Safety: jika halaman di-restore dari bfcache dengan cover sudah tertutup,
+  // pastikan scroll tidak terkunci.
+  window.addEventListener('pageshow', () => {
+    if (cover.classList.contains('is-hidden')) document.body.style.overflow = '';
+  });
 
   /* ---------- Populasi konten dari config ---------- */
 

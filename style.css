@@ -1535,6 +1535,22 @@ main, .footer { position: relative; z-index: 1; }
 
 .section-divider + .section { padding-top: 4.5rem; }
 
+/* Glassmorphism cards */
+.event-card,
+.gift-panel,
+.map-wrap iframe,
+.rsvp-wrap,
+.guestbook-list li {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px rgba(44, 40, 37, 0.07);
+}
+
+/* Keep bank-card & media-card solid for contrast */
+.media-card { background: rgba(255,255,255,0.75); backdrop-filter: blur(10px); }
+
 .hero-inner { will-change: transform; }
 .couple-photo-wrap { will-change: transform; }
 
